@@ -1,0 +1,45 @@
+/* Inner-page hero: the home hero's padding without its viewport-height lock (MASTER §10.1 / §10.6). */
+.hero {
+  padding-block: clamp(64px, 10vw, 128px);
+  overflow-x: clip;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.phone {
+  /* The 2px hover underline sits 6px below the glyphs; keep it clear of the lead. */
+  margin-bottom: 8px;
+}
+.lead {
+  max-width: 44ch;
+}
+.ticket {
+  margin-top: 64px;
+}
+.grid {
+  row-gap: 24px;
+  align-items: start;
+}
+.directions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 56px;
+  max-width: 60ch;
+}
+.directionsBody {
+  font-size: 16px;
+  line-height: var(--lh-body);
+  color: var(--color-fg-2);
+}
+@media (min-width: 768px) {
+  .nap {
+    grid-column: 1 / 6;
+  }
+  .map {
+    grid-column: 6 / 13;
+  }
+}

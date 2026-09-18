@@ -1,0 +1,63 @@
+.grid {
+  row-gap: 56px;
+}
+.note {
+  max-width: 24ch;
+}
+.more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* Review anatomy (MASTER §9.8) */
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 0;
+}
+.rule {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent-line);
+}
+.quote {
+  margin: 0;
+}
+.lead .quote {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-tight);
+  color: var(--color-fg-1);
+  text-wrap: pretty;
+}
+.follow {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule);
+}
+.follow .quote {
+  font-size: 18px;
+  line-height: var(--lh-loose);
+  color: var(--color-fg-2);
+}
+
+@media (min-width: 768px) {
+  .note {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+  .leadCell {
+    grid-column: 4 / 13;
+    grid-row: 1;
+  }
+  .followCell {
+    grid-column: 7 / 13;
+    grid-row: 2;
+  }
+}

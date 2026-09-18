@@ -1,0 +1,111 @@
+/* Footer grid (MASTER §9.2). Column placement lives inside min-width queries
+   because .grid-12 collapses to one column below 768px. */
+.footer {
+  border-top: 1px solid var(--color-band-rule);
+  padding: 64px 0 32px;
+}
+.top {
+  row-gap: 32px;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+/* The mark inherits this fg-2 (§14); the wordmark keeps its own fg-1. */
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-fg-2);
+}
+.blurb {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-fg-2);
+  max-width: 34ch;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.visit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-style: normal;
+  color: var(--color-fg-2);
+}
+/* Phone and email keep the .meta voice of the address block, with .footer__link's hover and touch height. */
+.visit .footer__link {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.rule {
+  margin-block: 40px 24px;
+}
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.copyright {
+  font-size: 12px;
+}
+.bottomRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Tablet: brand and Visit share row 1, Pages and Policy row 2 — the desktop
+   columns are too narrow for the mono address at 768 (§8.2 compression). */
+@media (min-width: 768px) {
+  .brand {
+    grid-column: 1 / 7;
+    grid-row: 1;
+  }
+  .visitCol {
+    grid-column: 7 / 13;
+    grid-row: 1;
+  }
+  .pages {
+    grid-column: 1 / 4;
+    grid-row: 2;
+  }
+  .policy {
+    grid-column: 4 / 7;
+    grid-row: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .brand {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+  .pages {
+    grid-column: 6 / 8;
+    grid-row: 1;
+  }
+  .policy {
+    grid-column: 8 / 10;
+    grid-row: 1;
+  }
+  .visitCol {
+    grid-column: 10 / 13;
+    grid-row: 1;
+  }
+}

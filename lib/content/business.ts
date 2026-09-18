@@ -59,8 +59,10 @@ export const business = {
     finalPriceBeforeWork: true,
   },
 
+  // TODO(client): verify these are the business accounts, then flip
+  // `socialConfirmed` to true. Omitted from JSON-LD `sameAs` until then.
+  socialConfirmed: false,
   social: {
-    // TODO(client): verify these are the business accounts before linking.
     facebook: "https://www.facebook.com/61584107726823/",
     instagram: null as null | string,
   },

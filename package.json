@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:pending": "node scripts/check-pending.mjs",
+    "prebuild": "npm run check:pending"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
