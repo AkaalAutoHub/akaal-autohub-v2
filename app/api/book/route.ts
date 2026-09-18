@@ -1,0 +1,86 @@
+import { bookingRef, bookingRequestSchema, type BookingResponse } from "@/lib/booking";
+import { business } from "@/lib/content/business";
+
+/**
+ * POST /api/book — validates a booking request and forwards it to the
+ * GoHighLevel inbound webhook (GHL_WEBHOOK_URL, server-only). The URL never
+ * reaches the client; the client only ever sees { ok, ref } or { ok, error }.
+ */
+
+const UPSTREAM_TIMEOUT_MS = 8000;
+const SEND_FAILED = "We couldn't send your request.";
+
+const reply = (body: BookingResponse, status = 200) => Response.json(body, { status });
+
+const honeypotFilled = (body: unknown) =>
+  typeof body === "object" &&
+  body !== null &&
+  "website" in body &&
+  typeof body.website === "string" &&
+  body.website.trim() !== "";
+
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return reply({ ok: false, error: "That request could not be read." }, 400);
+  }
+
+  // Bots fill the hidden field. Answer as if it worked and drop the request.
+  if (honeypotFilled(body)) {
+    return reply({ ok: true, ref: bookingRef(crypto.randomUUID()) });
+  }
+
+  const parsed = bookingRequestSchema.safeParse(body);
+  if (!parsed.success) {
+    return reply({ ok: false, error: "Check the highlighted fields and try again." }, 400);
+  }
+
+  const { name, phone, email, vehicle, service, preferredDate, message, idempotencyKey } =
+    parsed.data;
+  const ref = bookingRef(idempotencyKey);
+  const payload = {
+    ref,
+    idempotencyKey,
+    source: `${business.domain}/book`,
+    submittedAt: new Date().toISOString(),
+    name,
+    phone,
+    email: email ?? null,
+    vehicle,
+    service,
+    preferredDate: preferredDate ?? null,
+    message,
+    smsConsent: true,
+  };
+
+  const webhookUrl = process.env.GHL_WEBHOOK_URL;
+  if (!webhookUrl) {
+    if (process.env.NODE_ENV === "production") {
+      return reply({ ok: false, error: "Online booking isn't available right now." }, 503);
+    }
+    console.info("[api/book] GHL_WEBHOOK_URL is not set; logging the request instead:", payload);
+    return reply({ ok: true, ref: `DEV-${ref.slice(3)}` });
+  }
+
+  try {
+    const upstream = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      cache: "no-store",
+    });
+    if (!upstream.ok) {
+      console.error(`[api/book] webhook responded ${upstream.status} for ${ref}`);
+      // Forward a failure status; anything below 400 that is still !ok is a gateway problem.
+      return reply({ ok: false, error: SEND_FAILED }, upstream.status >= 400 ? upstream.status : 502);
+    }
+    return reply({ ok: true, ref });
+  } catch (err) {
+    const timedOut = err instanceof Error && err.name === "TimeoutError";
+    console.error(`[api/book] webhook ${timedOut ? "timed out" : "failed"} for ${ref}`, err);
+    return reply({ ok: false, error: SEND_FAILED }, timedOut ? 504 : 502);
+  }
+}

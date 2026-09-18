@@ -12,6 +12,8 @@ export type PolicyClause = {
   n: "01" | "02" | "03" | "04" | "05";
   title: string;
   body: string;
+  /** Row 01 only: the same clause without the figure, for condensed ledgers on inner pages (MASTER §12: only the home ledger carries $110). */
+  bodyCondensed?: string;
   /** Citation chip, e.g. "TERMS §2". */
   cite: string;
   /** Static mono value column. Row 01 uses `figure` + `figureLabel` instead. */
@@ -34,6 +36,8 @@ export const policy: ReadonlyArray<PolicyClause> = [
     title: "Diagnostic",
     body:
       "We charge $110 to find the fault. If you have us fix it in the same visit, that $110 comes off — you don't pay to be told and then pay again.",
+    bodyCondensed:
+      "We charge a diagnostic fee to find the fault. If you have us fix it in the same visit, that fee comes off — you don't pay to be told and then pay again.",
     cite: "TERMS §2",
     value: "WAIVED ON REPAIR",
     figure: "$110.00",

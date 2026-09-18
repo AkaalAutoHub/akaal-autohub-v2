@@ -46,10 +46,6 @@
   justify-content: center;
 }
 
-.plate {
-  width: 100%;
-}
-
 .ticket {
   margin-top: 64px;
 }
@@ -85,7 +81,8 @@
   }
 }
 
-/* The one grid break in this section (§8.3): the plate bleeds past the container edge. */
+/* The one grid break in this section (§8.3): the plate bleeds past the container edge.
+   The item must keep width:auto so stretch absorbs the negative margin. */
 @media (min-width: 1280px) {
   .plate {
     margin-right: -40px;

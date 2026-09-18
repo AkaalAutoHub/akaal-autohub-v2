@@ -1,0 +1,135 @@
+/* Process (MASTER §10.1). Surface-deep, no ledger texture. The ruler tells
+   time: a 1px rule, two tick layers, three amber markers whose left edges sit
+   where each step's first character starts (0%, the start of col 5, 100%). */
+.section {
+  overflow-x: clip;
+}
+.title {
+  max-width: 16ch;
+}
+
+/* The horizontal ruler: hidden on phones, where the steps list draws it vertically. */
+.ruler {
+  display: none;
+  position: relative;
+  height: 16px;
+  margin-top: 56px;
+  border-top: 1px solid var(--color-rule);
+}
+.ticks {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background-image:
+    repeating-linear-gradient(90deg, var(--color-chrome) 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(90deg, var(--color-chrome) 0 1px, transparent 1px 2.5%);
+  background-size: 100% 16px, 100% 8px;
+  background-repeat: no-repeat;
+}
+.marker {
+  position: absolute;
+  top: -3.5px;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent-line);
+}
+.markerStart {
+  left: 0;
+}
+/* Start of col 5: four columns plus four gaps of the 12-col grid (§10.1). */
+.markerMid {
+  left: calc((100% + 24px) * 4 / 12);
+}
+.markerEnd {
+  right: 0;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  row-gap: 40px;
+}
+.step {
+  position: relative;
+  min-width: 0;
+}
+.at {
+  display: block;
+}
+.stepTitle {
+  margin-top: 16px;
+}
+.body {
+  margin-top: 12px;
+  max-width: 100%;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-fg-2);
+}
+/* Step 2 is the largest — deliberate (§8.3). */
+.step:nth-child(2) .stepTitle {
+  font-size: 26px;
+}
+
+/* Phone: the ruler rotates vertical along the left gutter — the list's left
+   border is the rule, its ::before the ticks, each step's ::before a marker. */
+@media (max-width: 767px) {
+  .steps {
+    position: relative;
+    margin-top: 56px;
+    padding-left: 24px;
+    border-left: 1px solid var(--color-rule);
+  }
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 16px;
+    opacity: 0.6;
+    background-image:
+      repeating-linear-gradient(180deg, var(--color-chrome) 0 1px, transparent 1px 10%),
+      repeating-linear-gradient(180deg, var(--color-chrome) 0 1px, transparent 1px 2.5%);
+    background-size: 16px 100%, 8px 100%;
+    background-repeat: no-repeat;
+  }
+  /* Centred on the 1px border: 24px padding + 1px border, less half the 6px square. */
+  .step::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -28px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent-line);
+  }
+}
+
+@media (min-width: 768px) {
+  .ruler {
+    display: block;
+  }
+  .steps {
+    margin-top: 24px;
+  }
+  .step:nth-child(1) {
+    grid-column: 1 / 4;
+  }
+  .step:nth-child(2) {
+    grid-column: 5 / 9;
+  }
+  .step:nth-child(3) {
+    grid-column: 10 / 13;
+    text-align: right;
+  }
+}
+
+/* Tablet keeps step 2's body at 15px; it grows to 16px with the full composition (§10.1 repair). */
+@media (min-width: 1024px) {
+  .step:nth-child(2) .body {
+    font-size: 16px;
+    line-height: var(--lh-body);
+  }
+}

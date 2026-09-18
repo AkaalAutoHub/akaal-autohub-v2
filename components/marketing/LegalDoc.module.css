@@ -1,0 +1,45 @@
+/* MASTER §10.8 / §6.2: the ledger rules sit behind the article at half strength. */
+.doc {
+  position: relative;
+  isolation: isolate;
+}
+.ledger {
+  opacity: 0.5;
+}
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* MASTER §5.4: body runs no wider than 60ch. */
+.prose {
+  max-width: 60ch;
+}
+
+.section {
+  margin-top: 40px;
+  /* Anchor targets (/terms#quotes) clear the 72px sticky nav. */
+  scroll-margin-top: 96px;
+}
+.heading {
+  margin: 0 0 16px;
+}
+
+.calloutLabel {
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* globals zeroes only p:last-child inside .legal-callout; both callouts end in a list. */
+.callout > ul:last-child {
+  margin-bottom: 0;
+}

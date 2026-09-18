@@ -50,9 +50,9 @@ export const services: ReadonlyArray<Service> = [
     eyebrow: "02 — Mechanical",
     summary: "When something's wrong: find it, quote it, fix only what you approve.",
     intro:
-      "Diagnostics start at a flat $110 fee, waived if we do the repair. You get the finding and a written estimate before any work begins, and nothing beyond the quote happens without your say-so.",
+      "Diagnostics are a flat fee, waived if we do the repair. You get the finding and a written estimate before any work begins, and nothing beyond the quote happens without your say-so.",
     items: [
-      "Diagnostics — $110, waived when repaired with us",
+      "Diagnostics — waived when repaired with us",
       "Suspension repair",
       "Radiator and cooling system service",
       "Starter replacement",
@@ -61,7 +61,7 @@ export const services: ReadonlyArray<Service> = [
     seo: {
       title: "Mechanical Repair & Diagnostics | Akaal Auto Hub Saskatoon",
       description:
-        "Suspension, radiator, starter and alternator repair in Saskatoon. $110 diagnostic, waived on repair. Written estimate before any work — no surprises.",
+        "Suspension, radiator, starter and alternator repair in Saskatoon. Diagnostic fee waived on repair. Written estimate before any work — no surprises.",
     },
   },
   {

@@ -22,6 +22,8 @@ export function LedgerStrike({ figure, label }: { figure: string; label: string 
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const armed = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  // framer 13 returns null for `reduce` on the server; `=== false` keeps a
+  // null reading on the visible state instead of arming the strike.
   const hidden = armed && reduce === false && !inView;
 
   return (

@@ -34,7 +34,9 @@ export function HowWeQuote() {
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-          <Ledger className={styles.ledger} />
+          <div className={styles.ledger}>
+            <Ledger />
+          </div>
         </div>
       </div>
     </section>

@@ -1,18 +1,22 @@
 import { business } from "@/lib/content/business";
+import type { Service } from "@/lib/content/services";
 
 type JsonLdObject = Record<string, unknown>;
 
+const CONTEXT = "https://schema.org";
+const businessId = `${business.url}/#business`;
+const websiteId = `${business.url}/#website`;
+
 /**
- * AutoRepair + LocalBusiness for the whole site. `geo`, `sameAs` and
- * `openingHoursSpecification` are left out until the client confirms them —
- * a wrong coordinate, a stranger's page or an invented schedule is worse than none.
+ * AutoRepair + LocalBusiness node. `geo`, `sameAs` and `openingHoursSpecification`
+ * are left out until the client confirms them — a wrong coordinate, a stranger's
+ * page or an invented schedule is worse than none.
  */
-export function buildLocalBusinessJsonLd(): JsonLdObject {
+function localBusinessNode(): JsonLdObject {
   const { address } = business;
-  const data: JsonLdObject = {
-    "@context": "https://schema.org",
+  const node: JsonLdObject = {
     "@type": ["AutoRepair", "LocalBusiness"],
-    "@id": `${business.url}/#business`,
+    "@id": businessId,
     name: business.name,
     legalName: business.legalName,
     url: business.url,
@@ -30,7 +34,7 @@ export function buildLocalBusinessJsonLd(): JsonLdObject {
   };
 
   if (business.geo) {
-    data.geo = {
+    node.geo = {
       "@type": "GeoCoordinates",
       latitude: business.geo.lat,
       longitude: business.geo.lng,
@@ -38,7 +42,7 @@ export function buildLocalBusinessJsonLd(): JsonLdObject {
   }
 
   if (business.hoursConfirmed && business.hours.length > 0) {
-    data.openingHoursSpecification = business.hours.map((h) => ({
+    node.openingHoursSpecification = business.hours.map((h) => ({
       "@type": "OpeningHoursSpecification",
       dayOfWeek: h.days,
       opens: h.open,
@@ -49,12 +53,61 @@ export function buildLocalBusinessJsonLd(): JsonLdObject {
   const sameAs = [business.social.facebook, business.social.instagram].filter(
     (u): u is string => typeof u === "string" && u.length > 0,
   );
-  if (business.socialConfirmed && sameAs.length > 0) data.sameAs = sameAs;
+  if (business.socialConfirmed && sameAs.length > 0) node.sameAs = sameAs;
 
-  return data;
+  return node;
 }
 
-export function JsonLd({ data = buildLocalBusinessJsonLd() }: { data?: JsonLdObject }) {
+function webSiteNode(): JsonLdObject {
+  return {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: business.url,
+    name: business.name,
+    inLanguage: "en-CA",
+    publisher: { "@id": businessId },
+  };
+}
+
+/** AutoRepair + WebSite as one graph. Rendered once from the root layout. */
+export function siteJsonLd(): JsonLdObject {
+  return { "@context": CONTEXT, "@graph": [localBusinessNode(), webSiteNode()] };
+}
+
+/**
+ * Service schema for /services/[slug]. The provider is a reference to the
+ * business node the layout already renders; the name and URL are repeated so
+ * a parser that reads this script alone still knows who provides it.
+ */
+export function serviceJsonLd(service: Service): JsonLdObject {
+  const url = `${business.url}/services/${service.slug}`;
+  return {
+    "@context": CONTEXT,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.summary,
+    url,
+    provider: {
+      "@type": ["AutoRepair", "LocalBusiness"],
+      "@id": businessId,
+      name: business.name,
+      url: business.url,
+    },
+    areaServed: { "@type": "City", name: business.address.city },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: service.name,
+      itemListElement: service.items.map((name) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name },
+      })),
+    },
+  };
+}
+
+export function JsonLd({ data = siteJsonLd() }: { data?: JsonLdObject }) {
   return (
     <script
       type="application/ld+json"

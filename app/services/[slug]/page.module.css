@@ -1,0 +1,123 @@
+/* Inner-page hero (MASTER §10.3): breadcrumb → h1 → lead → full-width 21:9 plate → ticket strip. */
+.hero {
+  padding-block: clamp(64px, 10vw, 128px);
+  overflow-x: clip;
+}
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  line-height: 1.4;
+}
+.crumb a:hover,
+.crumb a:focus-visible {
+  color: var(--color-fg-1);
+}
+.title {
+  margin-top: 20px;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 28px;
+  max-width: 44ch;
+}
+.plate {
+  margin-top: 56px;
+}
+.ticket {
+  margin-top: 64px;
+}
+
+/* Body (§10.3). */
+.h2 {
+  max-width: 22ch;
+}
+.h3 {
+  margin-top: 80px;
+}
+
+/* Item ledger: .ledger-row without the number column, two-up from 768. The
+   list carries the closing rule so an odd count still ends on a line. */
+.items {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.items .item {
+  grid-template-columns: 1fr auto;
+  padding-block: 24px;
+}
+.items .item:last-of-type {
+  border-bottom: 0;
+}
+.itemName {
+  font-size: 20px;
+}
+@media (min-width: 768px) {
+  .items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .items .item {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+}
+.also {
+  margin-top: 24px;
+}
+
+.prose {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: var(--lh-body);
+  color: var(--color-fg-2);
+}
+.link {
+  margin-top: 24px;
+  min-height: 44px;
+}
+
+/* Related: the other categories as one mono line, separators in accent. */
+.related {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--color-fg-3);
+}
+.related li {
+  display: inline;
+}
+.related li + li::before {
+  content: " · ";
+  color: var(--color-accent);
+}
+.sibling {
+  margin-top: 16px;
+}
+
+.crumb {
+  align-items: center;
+}
+.crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Standalone navigation links: 44px targets (CLAUDE.md, MASTER §9.10 on plates). */
+.also a,
+.related a,
+.sibling a {
+  min-height: 44px;
+}

@@ -1,0 +1,60 @@
+/* Inner-page hero: the home hero's padding without its viewport-height lock (MASTER §10.1 / §10.7). */
+.hero {
+  padding-block: clamp(64px, 10vw, 128px);
+  overflow-x: clip;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.lead {
+  max-width: 44ch;
+}
+.ticket {
+  margin-top: 64px;
+}
+
+.grid {
+  row-gap: 64px;
+  align-items: start;
+}
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+/* .grid-12 is 12 columns from 768; the two blocks stack full-width until the sticky column engages at 1024 (MASTER §8.2). */
+@media (min-width: 768px) {
+  .form,
+  .aside {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .form {
+    grid-column: 1 / 8;
+  }
+  .aside {
+    grid-column: 9 / 13;
+    position: sticky;
+    top: 96px;
+  }
+}
+
+/* From 1024 the aside is 4 columns — too narrow for the ledger's three-column row — so it takes the phone layout (MASTER §9.7). Tablet keeps the standard row. */
+@media (min-width: 1024px) {
+  .ledger :global(.ledger-row) {
+    grid-template-columns: 48px 1fr;
+    row-gap: 16px;
+  }
+  .ledger :global(.ledger-row__num) {
+    font-size: 36px;
+  }
+  .ledger :global(.ledger-row__value) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+}

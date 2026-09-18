@@ -51,7 +51,7 @@ export default function ContactPage() {
               aspect="4/3"
               aspectPhone="16/9"
               stamp={address.unit.toUpperCase()}
-              caption={address.street.toUpperCase()}
+              caption={address.street}
               sizes="(max-width: 767px) 100vw, 58vw"
               className={styles.map}
             />

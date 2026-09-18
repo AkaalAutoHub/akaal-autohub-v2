@@ -32,6 +32,8 @@ export function Nav() {
   const servicesLinkRef = useRef<HTMLAnchorElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  // Escape hands focus back to the Services link; that focus event must not reopen the panel it just closed.
+  const skipNextFocus = useRef(false);
 
   const current = (href: string) => (pathname === href ? "page" : undefined);
   const servicesCurrent = pathname.startsWith("/services") ? "page" : undefined;
@@ -45,7 +47,11 @@ export function Nav() {
       if (e.key !== "Escape") return;
       setPanelOpen(false);
       // Focus was inside the panel: hand it back to the trigger so it is not lost.
-      if (item?.contains(document.activeElement)) servicesLinkRef.current?.focus();
+      if (item?.contains(document.activeElement)) {
+        skipNextFocus.current = true;
+        servicesLinkRef.current?.focus();
+        skipNextFocus.current = false;
+      }
     };
     const onPointer = (e: PointerEvent) => {
       if (!item?.contains(e.target as Node)) setPanelOpen(false);
@@ -77,10 +83,17 @@ export function Nav() {
       if (items.length === 0) return;
       const first = items[0];
       const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      const active = document.activeElement;
+      if (!drawer.contains(active)) {
+        // Focus fell to <body> (tap on the sheet's whitespace): pull it back in rather than let Tab reach the page behind.
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+      if (e.shiftKey && active === first) {
         e.preventDefault();
         last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
+      } else if (!e.shiftKey && active === last) {
         e.preventDefault();
         first.focus();
       }
@@ -113,7 +126,9 @@ export function Nav() {
               className={styles.servicesItem}
               onMouseEnter={() => setPanelOpen(true)}
               onMouseLeave={() => setPanelOpen(false)}
-              onFocus={() => setPanelOpen(true)}
+              onFocus={() => {
+                if (!skipNextFocus.current) setPanelOpen(true);
+              }}
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPanelOpen(false);
               }}

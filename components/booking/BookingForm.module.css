@@ -1,0 +1,95 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.row {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Server-side failure. Danger is the form-only token (MASTER §12); the box stays on elevated, never a fill. */
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--color-elevated);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-fg-1);
+}
+.alertLabel {
+  color: var(--color-danger);
+}
+.alert a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-deep);
+  text-underline-offset: 4px;
+}
+.alert a:hover,
+.alert a:focus-visible {
+  color: var(--color-accent);
+}
+
+.consent {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-rule);
+}
+/* Sits under the checkbox text: 20px box + 12px gap. */
+.consentNote {
+  padding-left: 32px;
+}
+.consentNote a {
+  color: var(--color-fg-1);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-deep);
+  text-underline-offset: 4px;
+}
+.consentNote a:hover,
+.consentNote a:focus-visible {
+  color: var(--color-accent);
+}
+
+.submit {
+  margin-top: 8px;
+}
+.alt a {
+  color: var(--color-fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.alt a:hover,
+.alt a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* Success panel (MASTER §10.7): the spec plate's anatomy with the request echoed. */
+.successTitle {
+  margin-top: 4px;
+}
+.successBody {
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: var(--lh-body);
+  color: var(--color-fg-2);
+}
+.successRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.successFoot a {
+  color: var(--color-fg-1);
+  font-variant-numeric: tabular-nums;
+}
+.successFoot a:hover,
+.successFoot a:focus-visible {
+  color: var(--color-accent);
+}

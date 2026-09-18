@@ -32,7 +32,10 @@ export function Footer() {
         <div className={cx("grid-12", styles.top)}>
           <div className={styles.brand}>
             <div className={styles.brandRow}>
-              <Mark height={28} />
+              {/* Decorative: the wordmark beside it already names the shop, so AT would announce it twice. */}
+              <span aria-hidden="true">
+                <Mark height={28} />
+              </span>
               <span className="wordmark">{business.name}</span>
             </div>
             <p className={styles.blurb}>
@@ -103,6 +106,7 @@ export function Footer() {
           <div className={styles.bottomRight}>
             <a className="link-mono" href={sibling.url} target="_blank" rel="noopener noreferrer">
               Sibling shop for detailing: {sibling.name}
+              <span className="sr-only"> (opens in a new tab)</span>
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>
             <ThemeToggle />

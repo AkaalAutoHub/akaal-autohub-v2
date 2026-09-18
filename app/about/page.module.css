@@ -1,0 +1,55 @@
+/* /about (MASTER §10.5). Inner-page hero: the home hero's padding without its viewport-height lock. */
+.hero {
+  padding-block: clamp(64px, 10vw, 128px);
+  overflow-x: clip;
+}
+.grid {
+  row-gap: 40px;
+}
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.title {
+  margin-top: 20px;
+  max-width: 18ch;
+}
+.lead {
+  margin-top: 28px;
+  max-width: 44ch;
+}
+.plate {
+  width: 100%;
+}
+.ticket {
+  margin-top: 64px;
+}
+.people {
+  background: var(--color-surface-deep);
+}
+.shop {
+  margin-top: 40px;
+}
+
+@media (min-width: 768px) {
+  /* Tablet: text across the row, plate under it on cols 1–8 (§8.2). */
+  .copy {
+    grid-column: 1 / -1;
+  }
+  .plate {
+    grid-column: 1 / 9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    align-items: center;
+  }
+  .copy {
+    grid-column: 1 / 8;
+  }
+  .plate {
+    grid-column: 9 / -1;
+  }
+}

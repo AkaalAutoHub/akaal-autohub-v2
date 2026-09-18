@@ -48,7 +48,7 @@ export function Process() {
           <span className={cx(styles.marker, styles.markerEnd)} />
         </div>
 
-        <ol className={cx("grid-12", styles.steps)}>
+        <ol className={cx("grid-12", styles.steps)} role="list">
           {steps.map((step, i) => (
             <Reveal as="li" key={step.at} delay={i * 0.1} className={styles.step}>
               <span className={cx("value", styles.at)}>{step.at}</span>

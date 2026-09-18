@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import "./globals.css";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Footer } from "@/components/marketing/Footer";
 import { Nav } from "@/components/marketing/Nav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { business } from "@/lib/content/business";
 import { siteDescription, siteTitle } from "@/lib/site";
-import "./globals.css";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -35,19 +35,8 @@ export const metadata: Metadata = {
     default: siteTitle,
   },
   description: siteDescription,
-  openGraph: {
-    type: "website",
-    locale: "en_CA",
-    siteName: business.name,
-    url: "/",
-    title: siteTitle,
-    description: siteDescription,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-  },
+  openGraph: { type: "website", locale: "en_CA", siteName: business.name },
+  twitter: { card: "summary_large_image" },
 };
 
 // MASTER §3.1 --color-surface (dark) and §3.2 --color-surface (light).

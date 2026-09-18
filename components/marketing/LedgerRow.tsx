@@ -10,18 +10,23 @@ type Props = {
   value: ReactNode;
   /** Reveal delay in seconds (MASTER §7.2). Omit to render the row static. */
   reveal?: number;
+  /** Inner-page ledgers: row 01 renders `bodyCondensed` so the figure stays on the home page only. */
+  condensed?: boolean;
 };
 
 /** One ledger row (MASTER §9.7): hanging number · clause · value. */
-export function LedgerRow({ clause, value, reveal }: Props) {
+export function LedgerRow({ clause, value, reveal, condensed }: Props) {
   const content = (
     <>
+      {/* The <ol> already announces position; the stamped number is visual. */}
       <span className="plate-num ledger-row__num" aria-hidden="true">
         {clause.n}
       </span>
       <div className={styles.clause}>
         <h3 className="h4">{clause.title}</h3>
-        <p className={cx("small", styles.body)}>{clause.body}</p>
+        <p className={cx("small", styles.body)}>
+          {condensed && clause.bodyCondensed ? clause.bodyCondensed : clause.body}
+        </p>
         <span className={cx("value ledger-row__tag", styles.tag)}>{clause.cite}</span>
       </div>
       <div className="ledger-row__value">{value}</div>
