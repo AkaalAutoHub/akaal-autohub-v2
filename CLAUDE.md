@@ -41,7 +41,7 @@ components/
   ui/                     primitives (Button, Eyebrow, SectionHeading, PhotoSlot…)
   marketing/              composed sections (Hero, HowWeQuote, Services, Reviews…)
   booking/                BookingForm
-lib/content/              business.ts · services.ts · reviews.ts — typed content,
+lib/content/              business.ts · services.ts · reviews.ts · policy.ts — typed content,
                           the only place facts live. TODO(client) marks placeholders.
 lib/                      utilities, zod schemas
 design-system/MASTER.md   design source of truth
