@@ -182,6 +182,8 @@
    Base, selection, focus (MASTER §3.3)
    ================================================================= */
 html { transition: background-color 240ms var(--ease-precise), color 240ms var(--ease-precise); }
+/* Anchor targets (/#how-we-quote, /terms#quotes) clear the 72px sticky nav with 24px breathing room. */
+html { scroll-padding-top: 96px; }
 
 html, body {
   background: var(--color-surface);
@@ -290,11 +292,16 @@ body::after {
    Parent: position: relative; isolation: isolate. Content wrapper: position: relative; z-index: 1. */
 .ledger-bg {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background-image: repeating-linear-gradient(180deg, var(--color-rule) 0 1px, transparent 1px var(--ledger-pitch));
-  background-position: 0 24px;
-  -webkit-mask-image: radial-gradient(120% 80% at 50% 40%, #000 30%, transparent 85%);
-          mask-image: radial-gradient(120% 80% at 50% 40%, #000 30%, transparent 85%);
+  /* Edge fade is a surface-coloured overlay rather than a mask-image so this
+     element never needs its own compositing layer. Sections not on
+     --color-surface set --ledger-surface to their own surface token. */
+  --ledger-surface: var(--color-surface);
+  background-image:
+    radial-gradient(120% 80% at 50% 40%, transparent 30%, var(--ledger-surface) 85%),
+    repeating-linear-gradient(180deg, var(--color-rule) 0 1px, transparent 1px var(--ledger-pitch));
+  background-position: 0 0, 0 24px;
 }
+#how-we-quote .ledger-bg { --ledger-surface: var(--color-surface-deep); }
 
 /* 6.3 Amber margin line — Hero, How we quote, Visit, every inner-page hero.
    ≥1024 only; below that the section's .section-rule carries the cue. */
@@ -407,8 +414,13 @@ html.js [data-reveal="out"] { opacity: 0; transform: translateY(14px); }
 .ledger-strike { display: inline-flex; align-items: baseline; gap: 16px; white-space: nowrap; }
 @media (max-width: 767px) { .ledger-strike { gap: 12px; } }
 .strike { position: relative; color: var(--color-fg-1); }
-.strike__line { position: absolute; left: -2px; right: -2px; top: 50%; height: 2px; margin-top: -1px; background: var(--color-accent-line); transform-origin: left; display: block; }
-.waived { color: var(--color-accent); }
+.strike__line { position: absolute; left: -2px; right: -2px; top: 50%; height: 2px; margin-top: -1px; background: var(--color-accent-line); transform-origin: left; display: block; transition: transform var(--dur-slow) var(--ease-precise); }
+.waived { color: var(--color-accent); transition: opacity var(--dur) var(--ease-precise) 450ms, transform var(--dur) var(--ease-precise) 450ms; }
+/* Hidden start state only once JS is known to be present; armed by useInView.
+   Transitions, not animations: a finished WAAPI transform animation stays attached
+   (fill-forwards) and keeps the strike on its own compositor layer indefinitely. */
+html.js .ledger-strike:not(.is-armed) .strike__line { transform: scaleX(0); }
+html.js .ledger-strike:not(.is-armed) .waived { opacity: 0; transform: translateX(-6px); }
 @media (prefers-reduced-motion: reduce) { .strike__line { transform: scaleX(1) !important; } .waived { opacity: 1 !important; transform: none !important; } }
 
 /* 7.4 Hover and focus (200ms) — the rows of the table that are not owned by
@@ -419,7 +431,7 @@ html.js [data-reveal="out"] { opacity: 0; transform: translateY(14px); }
 .nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 
 .band-phone { position: relative; display: inline-block; }
-.band-phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--color-band-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-precise); }
+.band-phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--color-accent-line); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-precise); }
 .band-phone:hover::after, .band-phone:focus-visible::after { transform: scaleX(1); }
 
 .footer__link { display: inline-flex; align-items: center; font-size: 14px; color: var(--color-fg-2); }

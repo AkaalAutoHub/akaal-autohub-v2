@@ -1,54 +1,37 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useRef, useSyncExternalStore } from "react";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { cx } from "@/lib/cx";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-// The "armed" flag of MASTER §7.3: false on the server and during hydration,
-// true after. useSyncExternalStore gives that without a setState-in-effect.
-const subscribe = () => () => {};
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
+type Props = {
+  figure: string;
+  label: string;
+};
 
 /**
- * The strike (MASTER §7.3) — home ledger row 01 only. Server HTML is the
- * final, visible state (`initial={false}`); the hidden state is applied only
- * after mount, only when reduced motion is off, and only until the row is in
- * view. The accessible text is real content, not an aria-label.
+ * The strike (MASTER §7.3, amended 2026-09-18). `useInView` arms it once; the
+ * drawing is a CSS transition declared in globals.css, not a framer animation.
+ * A finished framer/WAAPI transform animation stays attached to the element
+ * (fill-forwards) and keeps it on its own compositor layer for the life of the
+ * page; a transition leaves nothing behind. Server HTML and no-JS clients get
+ * the final state (the hidden start state is gated on html.js).
  */
-export function LedgerStrike({ figure, label }: { figure: string; label: string }) {
+export function LedgerStrike({ figure, label }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const armed = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
-  // framer 13 returns null for `reduce` on the server; `=== false` keeps a
-  // null reading on the visible state instead of arming the strike.
-  const hidden = armed && reduce === false && !inView;
-
+  const armed = useInView(ref, { once: true, amount: 0.6 });
   return (
-    <span ref={ref} className="ledger-strike">
+    <span ref={ref} className={cx("ledger-strike", armed && "is-armed")}>
       <span className="sr-only">
         {figure}, {label}
       </span>
       <span className="ledger-figure strike" aria-hidden="true">
         {figure}
-        <motion.i
-          className="strike__line"
-          initial={false}
-          animate={hidden ? { scaleX: 0 } : { scaleX: 1 }}
-          transition={hidden ? { duration: 0 } : { duration: 0.4, ease: EASE }}
-        />
+        <i className="strike__line" />
       </span>
-      <motion.span
-        className="ledger-figure waived"
-        aria-hidden="true"
-        initial={false}
-        animate={hidden ? { opacity: 0, x: -6 } : { opacity: 1, x: 0 }}
-        transition={hidden ? { duration: 0 } : { duration: 0.4, ease: EASE, delay: 0.25 }}
-      >
+      <span className="ledger-figure waived" aria-hidden="true">
         {label}
-      </motion.span>
+      </span>
     </span>
   );
 }

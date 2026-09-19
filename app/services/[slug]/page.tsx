@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { pad2, servicePlate, SiblingText, splitEyebrow } from "@/components/marketing/ServicePanel";
+import { JsonLd, serviceJsonLd } from "@/components/seo/JsonLd";
 import { Plate } from "@/components/ui/Plate";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { TicketStrip } from "@/components/ui/TicketStrip";
@@ -51,6 +52,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(service)} />
       <section className={cx("hero margin-line", styles.hero)}>
         <div className="container-x">
           <nav aria-label="Breadcrumb" className={cx("value reveal reveal-1", styles.crumb)}>

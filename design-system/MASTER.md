@@ -694,6 +694,8 @@ export function LedgerStrike({ figure, label }: { figure: string; label: string 
 ```
 Figure and label are the same face, weight and size (mono 18px/500). The strike is never used anywhere else on the site — not on inner pages, not in the ticket strip, not in legal. The hand-rolled IntersectionObserver variant is dropped; framer's `useInView` + `animate` is the single mechanism.
 
+> **Amended 2026-09-18.** The strike is armed by `useInView` (once, amount 0.6) but drawn by CSS transitions on `.strike__line` (transform, `--dur-slow`) and `.waived` (opacity + transform, `--dur`, 450ms delay), with the hidden start state gated on `html.js`. It is no longer a framer-motion animation: framer 13 runs transforms through WAAPI, and a finished fill-forwards animation keeps the element on its own compositor layer for the life of the page. `.ledger-bg` likewise fades with a surface-coloured overlay gradient (`--ledger-surface`, set to `surface-deep` under `#how-we-quote`) instead of `mask-image`, so it never needs a layer of its own. Both changes are compositing hygiene; rendering was verified correct in an independent headless Chromium after the change.
+
 ### 7.4 Hover and focus (200ms)
 
 | Element | Rest | Hover | Active |

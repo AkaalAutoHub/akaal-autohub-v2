@@ -7,8 +7,6 @@
   isolation: isolate;
   overflow-x: clip;
   background: var(--color-surface-deep);
-  /* Nav and Footer link to #how-we-quote; the sticky header is 72px tall. */
-  scroll-margin-top: 72px;
 }
 .content {
   position: relative;

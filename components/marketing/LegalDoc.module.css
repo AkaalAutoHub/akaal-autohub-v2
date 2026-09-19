@@ -27,8 +27,6 @@
 
 .section {
   margin-top: 40px;
-  /* Anchor targets (/terms#quotes) clear the 72px sticky nav. */
-  scroll-margin-top: 96px;
 }
 .heading {
   margin: 0 0 16px;
