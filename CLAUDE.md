@@ -11,8 +11,9 @@
 
 Marketing site for **Akaal Auto Hub**, an independent auto repair shop at Unit 10,
 331 60th St E, Saskatoon, SK. Sibling brand of **Maple Auto Studio**
-(`/Users/khusdeepsingh/docs/Learning/Autoshop/autoshop-app/apps/web`) — same owner,
-same engineering conventions and quality bar, its own visual identity.
+(mapleauto.studio; its conventions are distilled in `docs/research/maple-reference.md`
+— the Maple source is not in this repo) — same owner, same engineering conventions
+and quality bar, its own visual identity.
 
 The positioning: Maple sells desire; Akaal sells *not getting ripped off*. The shop's
 quoting policy ($110 diagnostic waived on repair · estimate before inspection · no
@@ -87,8 +88,8 @@ the design must look finished with zero photos and get better when they arrive.
 - Hours are unconfirmed → render "by appointment, call to book" until
   `business.hoursConfirmed` is true.
 - Reviews: only `lib/content/reviews.ts`. The "One Auto Body" review stays out.
-- Legal: port `/Users/khusdeepsingh/docs/AkaalAutoHub/public/privacy.html` and
-  `terms.html`; keep the GHL/AppointWise disclosure and SMS consent language.
+- Legal: already ported from the old site into `lib/content/legal.ts` (source of
+  truth now); keep the GHL/AppointWise disclosure and SMS consent language.
 - Detailing overlaps Maple on purpose (client decision). Differentiate by angle:
   Akaal = detailing alongside service work + fleet; Maple = specialist finish.
   Cross-link to Maple from the detailing page.
