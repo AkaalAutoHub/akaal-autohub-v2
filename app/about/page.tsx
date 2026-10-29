@@ -53,7 +53,7 @@ export default function AboutPage() {
                 stamp={address.postal}
                 caption={`Bay 1 — ${address.street}`}
                 priority
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 417px"
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 377px"
               />
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className={cx("section", styles.people)}>
+      <section className={cx("section", styles.people)} aria-labelledby="people-title">
         <div className="container-x">
           <SectionHeading
             label="The people"
@@ -70,8 +70,8 @@ export default function AboutPage() {
             id="people-title"
           />
           {/* TODO(client): names and roles. Once confirmed this becomes a 2-up of
-              <Plate aspect="3/4"> portraits (shot #9, stamps TECH — 01 / TECH — 02)
-              with .h4 name and .meta role. Until then, the shop plate alone. */}
+              3/4 portrait plates (shot #9, stamps TECH — 01 / TECH — 02) with .h4
+              name and .meta role. Until then, the shop plate alone. */}
           <div className={styles.shop}>
             {/* TODO(client): photo — shot #10 */}
             <Plate

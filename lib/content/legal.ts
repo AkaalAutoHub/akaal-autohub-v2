@@ -22,7 +22,7 @@
  */
 
 import { business } from "./business";
-import { policy } from "./policy";
+import { policy, policySource } from "./policy";
 import { services } from "./services";
 
 export type ProseBlock =
@@ -226,7 +226,7 @@ export const terms: LegalDocument = {
   slug: "terms",
   title: "Terms of Service",
   description: `The terms that govern ${co}'s services, quotes, appointments, payment and text messaging.`,
-  updated: "2026-06-30",
+  updated: policySource.updated,
   intro: [
     {
       type: "paragraph",

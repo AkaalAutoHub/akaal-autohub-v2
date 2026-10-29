@@ -65,6 +65,9 @@ export const business = {
   social: {
     facebook: "https://www.facebook.com/61584107726823/",
     instagram: null as null | string,
+    // TODO(client): Google Business Profile URL. The Reviews "All reviews on Google"
+    // link renders once this is set.
+    google: null as null | string,
   },
 
   /** Sibling brand — same owner. Cross-linked from the detailing page. */

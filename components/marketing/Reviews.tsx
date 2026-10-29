@@ -7,10 +7,7 @@ import { reviews } from "@/lib/content/reviews";
 import { Review } from "./Review";
 import styles from "./Reviews.module.css";
 
-// TODO(client): add the Google Business Profile URL as business.social.google;
-// the "All reviews on Google" link and a VERIFIED cite render only once it exists.
-const social: Record<string, string | null> = business.social;
-const googleUrl = social.google ?? null;
+const googleUrl = business.social.google;
 
 /** Stepped two-row editorial on surface (MASTER §10.1 Reviews). */
 export function Reviews() {
