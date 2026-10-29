@@ -98,6 +98,11 @@ the design must look finished with zero photos and get better when they arrive.
 
 ```bash
 npm run dev      # http://localhost:3000
+npm test         # Vitest: booking schema, /api/book, content guard rails
 npm run build    # must pass before any "done" claim
 npm run lint
 ```
+
+`lib/content/content.test.ts` encodes the content rules above (no banned claims,
+one price figure, no hard-coded phone, no hex outside globals.css, no emoji). If it
+fails, fix the content — don't loosen the test without the user's say-so.

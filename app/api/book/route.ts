@@ -74,8 +74,9 @@ export async function POST(request: Request) {
     });
     if (!upstream.ok) {
       console.error(`[api/book] webhook responded ${upstream.status} for ${ref}`);
-      // Forward a failure status; anything below 400 that is still !ok is a gateway problem.
-      return reply({ ok: false, error: SEND_FAILED }, upstream.status >= 400 ? upstream.status : 502);
+      // The CRM failing is a gateway problem, not the visitor's: never pass its 4xx
+      // through, or a misconfigured webhook would read as "you are unauthorized".
+      return reply({ ok: false, error: SEND_FAILED }, 502);
     }
     return reply({ ok: true, ref });
   } catch (err) {

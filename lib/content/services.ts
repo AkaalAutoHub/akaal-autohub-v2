@@ -39,7 +39,7 @@ export const services: ReadonlyArray<Service> = [
       "Remote starter installation",
     ],
     seo: {
-      title: "Routine Maintenance — Oil, Tires, Brakes, HVAC | Akaal Auto Hub Saskatoon",
+      title: "Oil Changes, Tires, Brakes & HVAC | Akaal Auto Hub Saskatoon",
       description:
         "Oil and fluid changes, tire installation and balancing, brake service, HVAC and remote starters. By appointment in Saskatoon. Typical turnaround 2–4 hours.",
     },
