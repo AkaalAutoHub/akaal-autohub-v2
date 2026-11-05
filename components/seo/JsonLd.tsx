@@ -1,5 +1,5 @@
 import { business } from "@/lib/content/business";
-import type { Service } from "@/lib/content/services";
+import type { Faq, Service } from "@/lib/content/services";
 
 type JsonLdObject = Record<string, unknown>;
 
@@ -104,6 +104,19 @@ export function serviceJsonLd(service: Service): JsonLdObject {
         itemOffered: { "@type": "Service", name },
       })),
     },
+  };
+}
+
+/** FAQPage schema for a page's visible questions; answers match the HTML word for word. */
+export function faqJsonLd(items: ReadonlyArray<Faq>): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
   };
 }
 

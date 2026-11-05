@@ -13,9 +13,9 @@ export function Visit() {
       <div className="ledger-bg" aria-hidden="true" />
       <div className={cx("container-x", styles.inner)}>
         <h2 id="visit-title" className="sr-only">
-          Find us
+          Visit us
         </h2>
-        <SectionRule label="Find us" cite="By appointment" />
+        <SectionRule label="Visit us" cite="By appointment" />
         <div className={cx("grid-12", styles.grid)}>
           <NapPlate className={styles.nap} />
           {/* TODO(client): photo — shot #5 (bay door / street frontage for the map slot) */}

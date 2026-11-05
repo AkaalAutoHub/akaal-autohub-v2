@@ -1,181 +1,78 @@
-/* Services table (MASTER §9.6): a ruled table, not a card grid. The 1px gaps
-   show the hairline background, so they read as table rules. `ul.table`
-   outranks .grid-12's 24px column-gap without relying on stylesheet order. */
-ul.table {
-  list-style: none;
-  margin: 0;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 48px 0 0;
   padding: 0;
-  gap: 1px;
-  background: var(--color-hairline);
+  list-style: none;
 }
-
-.panel {
+.gridFull {
+  margin-top: 0;
+}
+.tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 32px;
-  background: var(--color-surface);
-  transition: background var(--dur-fast) var(--ease-precise);
-}
-.panel:hover,
-.panel:focus-within {
+  gap: 8px;
+  height: 100%;
+  min-height: 132px;
+  padding: 24px 56px 24px 24px;
   background: var(--color-elevated);
+  border: 1px solid var(--color-hairline-2);
+  border-radius: var(--radius-card);
+  color: var(--color-fg-1);
+  transition: border-color var(--dur-fast) var(--ease-precise);
 }
-/* The panel is also the <Reveal> element: .panel and [data-reveal] each set
-   `transition` at equal specificity, so merge both lists (as Ledger does). */
-.panel[data-reveal] {
-  transition-property: opacity, transform, background;
-  transition-duration: var(--dur-slow), var(--dur-slow), var(--dur-fast);
-  transition-timing-function: var(--ease-precise);
-  transition-delay: var(--reveal-delay, 0s), var(--reveal-delay, 0s), 0s;
+.tile:hover,
+.tile:focus-visible {
+  border-color: var(--color-accent-line);
 }
-
-.index {
-  font-size: 12px;
+.name {
+  margin: 0;
   transition: color var(--dur-fast) var(--ease-precise);
 }
-.panel:hover .index,
-.panel:focus-within .index {
+.tile:hover .name,
+.tile:focus-visible .name {
   color: var(--color-accent);
-}
-.title {
-  margin-top: 16px;
 }
 .summary {
-  margin-top: 12px;
-  max-width: 44ch;
-}
-.list {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
   font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-fg-1);
+  line-height: var(--lh-body);
+  color: var(--color-fg-2);
 }
-.see {
-  margin-top: 24px;
-  min-height: 44px;
+.arrow {
+  position: absolute;
+  top: 26px;
+  right: 22px;
+  color: var(--color-chrome);
+  transition: color var(--dur-fast) var(--ease-precise), transform var(--dur-fast) var(--ease-precise);
 }
-/* In the tall cell the link pushes the plate to the bottom of the two-row span. */
-.tall .see {
-  margin-bottom: auto;
+.tile:hover .arrow,
+.tile:focus-visible .arrow {
+  color: var(--color-accent);
+  transform: translateX(3px);
 }
-.slot {
+.all {
   margin-top: 32px;
 }
-
-/* Detailing strip: inventory as one running mono line, separators in accent. */
-.inventory {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--color-fg-2);
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .arrow,
+  .tile:focus-visible .arrow {
+    transform: none;
+  }
 }
-.inventory li {
-  display: inline;
-}
-.inventory li + li::before {
-  content: " · ";
-  color: var(--color-accent);
-}
-.cross {
-  margin-top: 16px;
-  max-width: 60ch;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--color-fg-2);
-}
-.stripBody {
-  margin-top: 24px;
-}
-/* A link inside Plex Sans prose: underlined like .link-mono, in the running face. */
-.inlineLink {
-  color: var(--color-fg-1);
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent-deep);
-  text-underline-offset: 4px;
-  transition:
-    text-underline-offset var(--dur-fast) var(--ease-precise),
-    color var(--dur-fast) var(--ease-precise);
-}
-.inlineLink:hover {
-  text-underline-offset: 6px;
-  color: var(--color-accent);
-}
-
-/* Tablet (§8.2 / §9.6): 2-up, tall cell cols 1–6, panel padding 24px. Small
-   panels lock their column; the rows auto-place in source order. */
 @media (min-width: 768px) {
-  .panel {
-    padding: 24px;
-  }
-  .tall {
-    grid-column: 1 / 7;
-    grid-row: 1 / 3;
-  }
-  .small {
-    grid-column: 7 / 13;
-  }
-  .strip {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
-  .smallTitle {
-    font-size: 24px;
-  }
-  .listTwo {
+  .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-  .stripBody {
-    margin-top: 0;
-  }
-  .strip {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 24px;
-    row-gap: 24px;
-  }
-  .stripHead,
-  .stripBody,
-  .strip .slot {
-    grid-column: 1 / -1;
-  }
-  /* row-gap already supplies 24px; keep the plate 32px from the body like the other panels. */
-  .strip .slot {
-    margin-top: 8px;
   }
 }
-@media (min-width: 768px) and (max-width: 1023px) {
-  ul.table .tall .slot {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-/* Desktop: tall cell cols 1–7, small panels cols 8–12, strip head 1–5 / body 6–12. */
 @media (min-width: 1024px) {
-  .panel {
-    padding: 32px;
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .tall {
-    grid-column: 1 / 8;
-  }
-  .small {
-    grid-column: 8 / 13;
-  }
-  .smallTitle {
-    font-size: 28px;
-  }
-  .stripHead {
-    grid-column: 1 / 6;
-  }
-  .stripBody {
-    grid-column: 6 / 13;
+}
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

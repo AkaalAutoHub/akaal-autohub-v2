@@ -13,9 +13,9 @@ export function CtaBand() {
         <div className={styles.copy}>
           <Eyebrow>Call or book</Eyebrow>
           <h2 id="cta-band-title" className="h3">
-            Bring it in. Leave with a written estimate.
+            Need a repair? Call or book today.
           </h2>
-          <p className={styles.sub}>Either way, the quote comes first.</p>
+          <p className={styles.sub}>You&apos;ll get a clear quote before we start.</p>
         </div>
         <div className={styles.phone}>
           <a className="band-phone" href={`tel:${phone.e164}`}>
@@ -27,7 +27,7 @@ export function CtaBand() {
         </div>
         <div className={styles.action}>
           <Link className={cx("btn btn--ghost", styles.btn)} href="/book">
-            Book a diagnostic
+            Book an appointment
           </Link>
         </div>
       </div>

@@ -81,14 +81,13 @@ export const policy: ReadonlyArray<PolicyClause> = [
 export const policyFootnote =
   "Quotes over $1,000 may require a deposit. Payment is due on completion unless arranged in advance.";
 
-/** Ticket strip items (hero + inner-page heroes). No figure appears here. */
+/** Quick facts under each hero (verified). The $110 is the one price the shop publishes. */
 export const ticketStrip = [
-  "DIAGNOSTIC WAIVED ON REPAIR",
-  "ESTIMATE IN WRITING BEFORE WORK",
-  "NOTHING BEYOND THE QUOTE WITHOUT YOUR OK",
-  "TYPICAL 2–4 H",
-  "UNIT 10, 331 60TH ST E",
+  "$110 diagnostic, waived if we fix it",
+  "Written quote before any work",
+  "Most jobs done in 2–4 hours",
+  "Cars, trucks, semis & RVs",
+  "Unit 10, 331 60th St E",
 ] as const;
 
-/** Indices of `ticketStrip` shown on phones (<768). */
 export const ticketStripPhone = [0, 1, 3] as const;

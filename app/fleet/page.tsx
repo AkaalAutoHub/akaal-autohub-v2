@@ -21,19 +21,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/fleet" },
 };
 
-/** How fleet work is scheduled: plain, verified lines only (MASTER §10.4). */
+/** How fleet work is booked: verified lines only (from the shop's Terms). */
 const scheduling = [
   {
-    label: "Routes",
-    body: "Tell us when the unit is off the road and we book around it. Work is by appointment, so the bay is clear when the truck arrives.",
+    label: "Booking",
+    body: "We work by appointment. Call or book online and we'll confirm a time.",
   },
   {
     label: "Drop-off",
-    body: `Bring the unit in or send a driver. After-hours drop-off ${policies.afterHoursDropOff}.`,
+    body: `Bring the unit in yourself or have someone drop it off. After-hours drop-off ${policies.afterHoursDropOff}.`,
   },
   {
-    label: "Invoicing",
-    body: "Each unit is quoted in writing before we start and invoiced on its own. What you approve is what you pay.",
+    label: "Quotes",
+    body: "You get a written quote before we start, and nothing beyond it is done without your OK.",
   },
 ] as const;
 
@@ -48,11 +48,12 @@ export default function FleetPage() {
               {fleet.eyebrow}
             </Eyebrow>
             <h1 className={cx("h1 reveal reveal-2", styles.title)}>
-              Working vehicles, cleaned on your schedule.
+              Trucks, semis &amp; RVs.
             </h1>
             <p className={cx("body-lg reveal reveal-6", styles.lead)}>
-              Semi truck and RV detailing, wheel polish and undercarriage cleaning. Quoted per unit,
-              in writing, before we start.
+              Semi truck and RV detailing, engine bay and undercarriage cleaning, undercoating and
+              rust proofing. Plus lift kits, levelling kits, tires and wheels for pickups and work
+              trucks.
             </p>
             <div className={cx("reveal reveal-7", styles.actions)}>
               <a
@@ -84,7 +85,7 @@ export default function FleetPage() {
 
       <section className={cx("section", styles.covered)} aria-labelledby="covered-title">
         <div className="container-x">
-          <SectionRule label="What's covered" cite="Quoted per unit" />
+          <SectionRule label="What we do" cite="By appointment" />
           <div className={cx("grid-12", styles.grid)}>
             <Reveal className={styles.caption}>
               <h2 id="covered-title" className={cx("h2", styles.h2)}>
@@ -97,7 +98,6 @@ export default function FleetPage() {
                 {fleet.items.map((item, i) => (
                   <Reveal as="li" key={item} delay={i * 0.1} className={cx("ledger-row", styles.row)}>
                     <span className={cx("h4", styles.item)}>{item}</span>
-                    <span className={cx("value ledger-row__value", styles.per)}>Per unit</span>
                   </Reveal>
                 ))}
               </ul>
@@ -112,7 +112,7 @@ export default function FleetPage() {
           <div className={cx("grid-12", styles.grid)}>
             <Reveal className={styles.scheduling}>
               <h2 id="scheduling-title" className="h3">
-                How fleet work is scheduled
+                How fleet work is booked
               </h2>
               <dl className={styles.terms}>
                 {scheduling.map((row) => (

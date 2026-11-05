@@ -5,10 +5,8 @@ import { Plate } from "@/components/ui/Plate";
 import { TicketStrip } from "@/components/ui/TicketStrip";
 import { cx } from "@/lib/cx";
 import { business } from "@/lib/content/business";
+import { hero } from "@/lib/content/home";
 import styles from "./Hero.module.css";
-
-/** Four hard lines (MASTER §10.1); each is its own block so 7.1 can stagger them. */
-const HEADLINE = ["Repairs quoted", "in writing,", "before we", "touch the car."] as const;
 
 /**
  * Home hero (MASTER §10.1). Carries the page's one h1. The page-load
@@ -23,19 +21,16 @@ export function Hero() {
         <div className={cx("grid-12", styles.grid)}>
           <div className={styles.copy}>
             <Eyebrow variant="muted" className="reveal reveal-1">
-              {address.city}, {address.region} · Independent repair
+              {hero.eyebrow}
             </Eyebrow>
             <h1 className={cx("display", styles.display)}>
-              {HEADLINE.map((line, i) => (
+              {hero.headline.map((line, i) => (
                 <span key={line} className={cx("reveal", `reveal-${i + 2}`, styles.line)}>
                   {line}
                 </span>
               ))}
             </h1>
-            <p className={cx("body-lg reveal reveal-6", styles.lead)}>
-              Diagnostic, then a written estimate you approve. Nothing is done to your vehicle
-              that you haven&apos;t said yes to.
-            </p>
+            <p className={cx("body-lg reveal reveal-6", styles.lead)}>{hero.lead}</p>
             <div className={cx("reveal reveal-7", styles.actions)}>
               <a
                 className={cx("btn btn--primary btn--lg btn--tel", styles.action)}
@@ -45,7 +40,7 @@ export function Hero() {
                 Call {phone.display}
               </a>
               <Link className={cx("btn btn--ghost btn--lg", styles.action)} href="/book">
-                Book a diagnostic
+                {hero.book}
               </Link>
             </div>
           </div>

@@ -22,14 +22,14 @@ export function FleetBand() {
         <Reveal className={styles.copy}>
           <Eyebrow>{fleet.eyebrow}</Eyebrow>
           <h2 id="fleet-band-title" className={cx("h2", styles.title)}>
-            Semi trucks and RVs, detailed in the bay.
+            Trucks, semis &amp; RVs welcome.
           </h2>
           <p className={styles.lead}>
-            Exterior and interior detailing, wheel polish and undercarriage cleaning for working
-            vehicles — quoted per unit, scheduled around your routes.
+            Semi truck and RV detailing, engine bay and undercarriage cleaning, undercoating and
+            rust proofing. Plus lift kits, levelling kits and wheels for pickups.
           </p>
           <Link className={cx("btn btn--ghost", styles.action)} href="/fleet">
-            Fleet &amp; commercial
+            Trucks &amp; fleet
             <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </Reveal>

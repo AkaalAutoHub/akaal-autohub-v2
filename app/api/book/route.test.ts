@@ -8,7 +8,7 @@ const valid = {
   phone: "(306) 555-0123",
   email: "",
   vehicle: "2018 Ford F-150",
-  service: "mechanical",
+  service: "brakes",
   preferredDate: "",
   message: "Grinding noise when braking.",
   smsConsent: true,
@@ -117,7 +117,7 @@ describe("POST /api/book — forwarding to GoHighLevel", () => {
       phone: "+13065550123",
       email: null,
       vehicle: "2018 Ford F-150",
-      service: "mechanical",
+      service: "brakes",
       preferredDate: null,
       smsConsent: true,
     });

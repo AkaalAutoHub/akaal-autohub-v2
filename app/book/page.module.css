@@ -43,18 +43,38 @@
   }
 }
 
-/* From 1024 the aside is 4 columns — too narrow for the ledger's three-column row — so it takes the phone layout (MASTER §9.7). Tablet keeps the standard row. */
-@media (min-width: 1024px) {
-  .ledger :global(.ledger-row) {
-    grid-template-columns: 48px 1fr;
-    row-gap: 16px;
-  }
-  .ledger :global(.ledger-row__num) {
-    font-size: 36px;
-  }
-  .ledger :global(.ledger-row__value) {
-    grid-column: 1 / -1;
-    justify-self: start;
-    text-align: left;
-  }
+/* What happens next: three short steps beside the form. */
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.nextTitle {
+  margin: 0;
+}
+.nextList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-rule);
+}
+.nextList li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-rule);
+  font-size: 15px;
+  line-height: var(--lh-body);
+  color: var(--color-fg-2);
+}
+.nextNum {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.nextList strong {
+  display: block;
+  color: var(--color-fg-1);
+  font-weight: 600;
 }

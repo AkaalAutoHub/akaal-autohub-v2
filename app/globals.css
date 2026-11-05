@@ -182,7 +182,7 @@
    Base, selection, focus (MASTER §3.3)
    ================================================================= */
 html { transition: background-color 240ms var(--ease-precise), color 240ms var(--ease-precise); }
-/* Anchor targets (/#how-we-quote, /terms#quotes) clear the 72px sticky nav with 24px breathing room. */
+/* Anchor targets (/#how-it-works, /terms#quotes) clear the 72px sticky nav with 24px breathing room. */
 html { scroll-padding-top: 96px; }
 
 html, body {
@@ -486,6 +486,9 @@ html.js .ledger-strike:not(.is-armed) .waived { opacity: 0; transform: translate
 .link-mono { font-family: var(--font-mono); font-size: 13px; color: var(--color-fg-1); text-decoration: underline; text-decoration-color: var(--color-accent-deep); text-underline-offset: 4px; display: inline-flex; align-items: center; gap: 8px;
   transition: text-underline-offset var(--dur-fast) var(--ease-precise), color var(--dur-fast) var(--ease-precise); }
 .link-mono:hover { text-underline-offset: 6px; color: var(--color-accent); }
+/* Inline text link inside body copy (the Maple sister-shop mention). */
+.link-inline { color: inherit; text-decoration: underline; text-decoration-color: var(--color-accent-deep); text-underline-offset: 4px; transition: text-underline-offset var(--dur-fast) var(--ease-precise), color var(--dur-fast) var(--ease-precise); }
+.link-inline:hover { text-underline-offset: 6px; color: var(--color-accent); }
 
 /* =================================================================
    Ledger row (MASTER §9.7)

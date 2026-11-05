@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/marketing/CtaBand";
+import { Faq } from "@/components/marketing/Faq";
 import { FleetBand } from "@/components/marketing/FleetBand";
 import { Hero } from "@/components/marketing/Hero";
-import { HowWeQuote } from "@/components/marketing/HowWeQuote";
 import { Process } from "@/components/marketing/Process";
 import { Reviews } from "@/components/marketing/Reviews";
 import { Services } from "@/components/marketing/Services";
 import { Visit } from "@/components/marketing/Visit";
+import { WhyUs } from "@/components/marketing/WhyUs";
+import { JsonLd, faqJsonLd } from "@/components/seo/JsonLd";
+import { homeFaqs } from "@/lib/content/home";
 import { siteDescription, siteTitle } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,16 +18,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** Section order follows the Saskatoon shop pattern (docs/research/saskatoon-competitors.md). */
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(homeFaqs)} />
       <Hero />
-      <HowWeQuote />
+      <WhyUs />
       <Services />
       <Process />
       <FleetBand />
       <Reviews />
       <Visit />
+      <Faq items={homeFaqs} />
       <CtaBand />
     </>
   );

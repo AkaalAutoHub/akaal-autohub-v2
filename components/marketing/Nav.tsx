@@ -12,8 +12,8 @@ import { services } from "@/lib/content/services";
 import styles from "./Nav.module.css";
 
 const links = [
-  { label: "How we quote", href: "/#how-we-quote" },
-  { label: "Fleet", href: "/fleet" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Trucks & fleet", href: "/fleet" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -145,16 +145,14 @@ export function Nav() {
               </Link>
               <div id={PANEL_ID} className={styles.panel} data-open={panelOpen}>
                 <ul className={styles.panelList}>
-                  {services.map((s, i) => (
+                  {services.map((s) => (
                     <li key={s.slug}>
                       <Link
                         className={styles.panelRow}
                         href={`/services/${s.slug}`}
                         onClick={() => setPanelOpen(false)}
                       >
-                        <span className={styles.panelIndex}>{String(i + 1).padStart(2, "0")}</span>
                         <span className={styles.panelName}>{s.name}</span>
-                        <span className={styles.panelSummary}>{s.summary}</span>
                       </Link>
                     </li>
                   ))}
@@ -243,7 +241,7 @@ export function Nav() {
           ))}
         </ul>
         <Link className="btn btn--ghost btn--block" href="/book" onClick={closeDrawer}>
-          Book a diagnostic
+          Book an appointment
         </Link>
         <div className={styles.drawerFoot}>
           <ThemeToggle />

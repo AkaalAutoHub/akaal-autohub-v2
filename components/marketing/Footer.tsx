@@ -8,14 +8,14 @@ import styles from "./Footer.module.css";
 
 const pages = [
   { label: "Services", href: "/services" },
-  { label: "Fleet", href: "/fleet" },
+  { label: "Trucks & fleet", href: "/fleet" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Book", href: "/book" },
 ] as const;
 
 const policyLinks = [
-  { label: "How we quote", href: "/#how-we-quote" },
+  { label: "How it works", href: "/#how-it-works" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
 ] as const;
@@ -39,7 +39,8 @@ export function Footer() {
               <span className="wordmark">{business.name}</span>
             </div>
             <p className={styles.blurb}>
-              Independent auto repair in {address.city}. Diagnostic first, written estimate, no surprises.
+              Independent auto repair and detailing in {address.city}, for cars, trucks, semis and RVs.
+              Clear quote before we start.
             </p>
           </div>
 

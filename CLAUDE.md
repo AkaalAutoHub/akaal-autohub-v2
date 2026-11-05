@@ -15,10 +15,14 @@ Marketing site for **Akaal Auto Hub**, an independent auto repair shop at Unit 1
 — the Maple source is not in this repo) — same owner, same engineering conventions
 and quality bar, its own visual identity.
 
-The positioning: Maple sells desire; Akaal sells *not getting ripped off*. The shop's
-quoting policy ($110 diagnostic waived on repair · estimate before inspection · no
-work beyond the quote without authorization · 2–4h turnaround) is the homepage
-centerpiece. No pricing is published. No stats band. No unverified claims.
+Positioning: a plain-spoken local shop for **cars, trucks, semis and RVs**, written
+in the style and section order of the Saskatoon shops in
+`docs/research/saskatoon-competitors.md`: hero → why us → services → how it works →
+trucks & fleet → reviews → visit → FAQ → call/book. The quoting policy ($110
+diagnostic waived when repaired the same visit · written quote · nothing beyond it
+without OK · most jobs 2–4 h) is the "How it works" section, said plainly — no
+legal framing ("TERMS §", ledger wording). No stats band. No unverified claims.
+All copy lives in `lib/content/` (`home.ts`, `services.ts`, `policy.ts`, `business.ts`).
 
 ## Stack (locked)
 
@@ -72,8 +76,8 @@ public/                   logo, fonts if self-hosted, static assets
 **Forbidden:** Inter, Geist, Roboto, Poppins, Open Sans, Montserrat, Space Grotesk ·
 emoji icons · three-equal-card grids as an entire section · centered headline + two
 pill buttons + gradient blob hero · `rounded-xl` on everything · default shadcn
-theming · "premium car care" marketing-speak · stat bands · any price other than
-the $110 diagnostic.
+theming · "premium car care" marketing-speak · stat bands · any dollar amount other
+than the $110 diagnostic and the $1,000 deposit threshold (enforced by the tests).
 
 **Required:** a dominant element per section, supporting elements, breathing room ·
 typographic contrast (confident display, quiet body) · warm graphite surfaces,
@@ -90,6 +94,9 @@ the design must look finished with zero photos and get better when they arrive.
 - Reviews: only `lib/content/reviews.ts`. The "One Auto Body" review stays out.
 - Legal: already ported from the old site into `lib/content/legal.ts` (source of
   truth now); keep the GHL/AppointWise disclosure and SMS consent language.
+- Semis and RVs are verified for **detailing only**. Say "repairs for cars and
+  trucks, detailing up to semis and RVs" — never imply semi/RV mechanical repair
+  until the owner confirms it (a test blocks "semi repair" phrasing).
 - Detailing overlaps Maple on purpose (client decision). Differentiate by angle:
   Akaal = detailing alongside service work + fleet; Maple = specialist finish.
   Cross-link to Maple from the detailing page.

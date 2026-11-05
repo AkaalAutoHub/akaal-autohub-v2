@@ -1,4 +1,4 @@
-/* Inner-page hero (MASTER §10.2): the home hero's padding without its viewport-height lock. */
+/* Inner-page hero: the home hero padding without its viewport-height lock. */
 .hero {
   padding-block: clamp(64px, 10vw, 128px);
   overflow-x: clip;
@@ -19,60 +19,4 @@
 }
 .ticket {
   margin-top: 64px;
-}
-
-/* The How-we-quote block beside the condensed ledger: same surface and texture
-   as the home section (§10.1), the caption sticky at ≥1024. */
-.quote {
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-  background: var(--color-surface-deep);
-}
-.quoteContent {
-  position: relative;
-  z-index: 1;
-}
-.quoteGrid {
-  row-gap: 40px;
-}
-.caption {
-  grid-column: 1 / -1;
-}
-.captionTitle {
-  max-width: 22ch;
-}
-.captionLead {
-  margin-top: 16px;
-  max-width: 38ch;
-  font-size: 16px;
-  line-height: var(--lh-body);
-  color: var(--color-fg-2);
-}
-/* 44px targets; the 2px offset keeps the visual gap to the paragraph at 16px. */
-.links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-top: 2px;
-}
-.link {
-  min-height: 44px;
-}
-.ledger {
-  grid-column: 1 / -1;
-}
-@media (min-width: 1024px) {
-  .quoteGrid {
-    row-gap: 0;
-  }
-  .caption {
-    grid-column: 1 / 5;
-    position: sticky;
-    top: 96px;
-    align-self: start;
-  }
-  .ledger {
-    grid-column: 5 / 13;
-  }
 }

@@ -14,7 +14,7 @@ export function Reviews() {
   // MASTER fixes which review leads; reviews.ts order is not the layout order.
   const lead = reviews.find((r) => r.id === "cora-peters");
   const follow = reviews.find((r) => r.id === "emily-bishop");
-  const cite = `${String(reviews.length).padStart(2, "0")} on file`;
+  const cite = "From our customers";
 
   return (
     <section className="section" aria-labelledby="reviews-title">
@@ -22,9 +22,9 @@ export function Reviews() {
         <h2 id="reviews-title" className="sr-only">
           Reviews
         </h2>
-        <SectionRule label="Reviews" cite={cite} />
+        <SectionRule label="What customers say" cite={cite} />
         <div className={cx("grid-12", styles.grid)}>
-          <p className={cx("meta", styles.note)}>Two reviews from customers. More as they come in.</p>
+          <p className={cx("meta", styles.note)}>Real reviews from people who brought their vehicles in.</p>
           {lead ? (
             <Reveal className={styles.leadCell}>
               <Review review={lead} size="lead" />

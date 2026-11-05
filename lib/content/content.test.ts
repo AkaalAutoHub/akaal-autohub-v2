@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatPhone } from "../booking";
 import { business } from "./business";
+import { hero, homeFaqs, howItWorks, whyUs } from "./home";
 import { privacy, terms } from "./legal";
 import { policy, policyFootnote, policySource, ticketStrip } from "./policy";
 import { reviews } from "./reviews";
@@ -21,7 +22,19 @@ const strings = (value: unknown): string[] => {
   return [];
 };
 
-const marketing = strings({ business, services, fleet, reviews, policy, policyFootnote, ticketStrip });
+const marketing = strings({
+  business,
+  services,
+  fleet,
+  reviews,
+  policy,
+  policyFootnote,
+  ticketStrip,
+  hero,
+  whyUs,
+  howItWorks,
+  homeFaqs,
+});
 const legal = strings({ privacy, terms });
 
 // Claims from the old site that are cut until the client substantiates them in writing.
@@ -37,6 +50,9 @@ const BANNED = [
   /\b99\s?%/,
   /100\s?% satisfaction/i,
   /one auto body/i,
+  // Semis and RVs are verified for detailing only. Don't imply repairs until the owner confirms.
+  /repair\w*\s+(?:for\s+|on\s+)?(?:semis?|semi[-\s]trucks?|rvs?)\b/i,
+  /\b(?:semi[-\s]?trucks?|semis|rvs?)\s+repairs?\b/i,
 ];
 
 describe("claims", () => {
@@ -45,23 +61,20 @@ describe("claims", () => {
   });
 });
 
+// The shop publishes one price ($110 diagnostic) and one policy threshold
+// ($1,000 deposit). Any other dollar amount is a price the client hasn't approved.
+const ALLOWED_AMOUNTS = new Set(["$110", "$110.00", "$1,000"]);
+const amountsIn = (text: string) => text.match(/\$\s?\d[\d,]*(?:\.\d{2})?/g) ?? [];
+
 describe("pricing", () => {
-  it("prints exactly one price figure: the $110 diagnostic on ledger row 01", () => {
-    const figures = policy.filter((c) => c.figure);
-    expect(figures.map((c) => [c.n, c.figure])).toEqual([["01", "$110.00"]]);
+  it("only ever prints the $110 diagnostic and the $1,000 deposit threshold", () => {
+    const stray = marketing.flatMap(amountsIn).filter((a) => !ALLOWED_AMOUNTS.has(a));
+    expect(stray).toEqual([]);
   });
 
-  it("keeps dollar amounts out of every other marketing string", () => {
-    const allowed = new Set([
-      ...strings(policy.find((c) => c.n === "01")),
-      policyFootnote, // $1,000 is the deposit threshold, not a price
-    ]);
-    const priced = marketing.filter((s) => /\$\s?\d/.test(s) && !allowed.has(s));
-    expect(priced).toEqual([]);
-  });
-
-  it("has no price in the ticket strip", () => {
-    expect(ticketStrip.filter((s) => /\$/.test(s))).toEqual([]);
+  it("uses the same figure everywhere the diagnostic is mentioned", () => {
+    expect(business.policies.diagnosticFee).toBe(110);
+    expect(business.policies.depositThreshold).toBe(1000);
   });
 });
 
@@ -92,6 +105,24 @@ describe("services", () => {
       expect(s.seo.title.length, `${s.slug} title`).toBeLessThanOrEqual(65);
       expect(s.seo.description.length, `${s.slug} description`).toBeLessThanOrEqual(160);
     }
+  });
+
+  it("gives every service page a checklist and at least one FAQ", () => {
+    for (const s of services) {
+      expect(s.checklist.items.length, s.slug).toBeGreaterThan(0);
+      expect(s.faqs.length, s.slug).toBeGreaterThan(0);
+      for (const f of s.faqs) expect(f.a.trim().length, `${s.slug}: ${f.q}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("puts 'Saskatoon' in every service page's search title", () => {
+    for (const s of services) expect(s.seo.title, s.slug).toMatch(/Saskatoon/);
+  });
+});
+
+describe("home page", () => {
+  it("answers every FAQ", () => {
+    for (const f of homeFaqs) expect(f.a.trim().length, f.q).toBeGreaterThan(0);
   });
 });
 

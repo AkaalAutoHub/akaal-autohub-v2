@@ -39,9 +39,9 @@ export default function AboutPage() {
               </h1>
               {/* TODO(client): replace with the shop's own words once signed off. Until then, verified facts only. */}
               <p className={cx("body-lg reveal reveal-6", styles.lead)}>
-                {business.name} is an independent repair shop at {address.unit}, {address.street}.
-                Work is by appointment. Every job starts with a diagnostic and a written estimate
-                you approve before anything is done to the vehicle.
+                {business.name} is an independent repair and detailing shop at {address.unit},{" "}
+                {address.street} in {address.city}. We work on cars, pickups and work trucks, and
+                detail everything up to semis and RVs. Every job starts with a clear, written quote.
               </p>
             </div>
             <div className={cx("reveal-plate", styles.plate)}>

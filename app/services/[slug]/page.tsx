@@ -1,25 +1,21 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Check, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/marketing/CtaBand";
-import { pad2, servicePlate, SiblingText, splitEyebrow } from "@/components/marketing/ServicePanel";
-import { JsonLd, serviceJsonLd } from "@/components/seo/JsonLd";
+import { Faq } from "@/components/marketing/Faq";
+import { Process } from "@/components/marketing/Process";
+import { SiblingText } from "@/components/marketing/SiblingText";
+import { JsonLd, faqJsonLd, serviceJsonLd } from "@/components/seo/JsonLd";
 import { Plate } from "@/components/ui/Plate";
-import { SectionRule } from "@/components/ui/SectionRule";
 import { TicketStrip } from "@/components/ui/TicketStrip";
 import { cx } from "@/lib/cx";
 import { business } from "@/lib/content/business";
-import { policy, type PolicyClause } from "@/lib/content/policy";
 import { serviceBySlug, services } from "@/lib/content/services";
 import styles from "./page.module.css";
 
-// Next 16: route params arrive as a Promise. Typed by hand because the
-// generated PageProps union predates this route.
+// Next 16: route params arrive as a Promise.
 type Props = { params: Promise<{ slug: string }> };
-
-/** The clauses restated on every service page — the quoting mechanics, none carrying a figure (MASTER §12). */
-const QUOTED: ReadonlyArray<PolicyClause["n"]> = ["02", "03", "04"];
 
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
@@ -36,106 +32,117 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** MASTER §10.3: hero with the slot plate → what's included → how it's quoted → related → CTA band. */
+/** Service page in the local-shop pattern: what it is → signs → what's included → how it works → FAQ → related. */
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = serviceBySlug(slug);
   if (!service) notFound();
 
-  const { label } = splitEyebrow(service.eyebrow);
-  const plate = servicePlate(service);
+  const { phone } = business;
   const related = services.filter((s) => s.slug !== service.slug);
-  const clauses = policy.filter((c) => QUOTED.includes(c.n));
-  const { sibling } = business;
-  // The cross-link is data-driven: only the intro that names the sister shop gets it.
-  const crossLinksSibling = service.intro.includes(sibling.name);
 
   return (
     <>
       <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={faqJsonLd(service.faqs)} />
+
       <section className={cx("hero margin-line", styles.hero)}>
         <div className="container-x">
           <nav aria-label="Breadcrumb" className={cx("value reveal reveal-1", styles.crumb)}>
             <Link href="/services">Services</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{label}</span>
+            <span aria-current="page">{service.name}</span>
           </nav>
-          <h1 className={cx("h1 reveal reveal-2", styles.title)}>{service.name}</h1>
-          <p className={cx("body-lg reveal reveal-6", styles.lead)}>
-            <SiblingText text={service.intro} />
-          </p>
-          {/* TODO(client): photo — shot number per SLOT in ServicePanel.tsx (§11: #2, #6, #7, #8) */}
-          <Plate
-            aspect="21/9"
-            aspectPhone="16/9"
-            stamp={plate.stamp}
-            caption={plate.caption}
-            sizes="(max-width: 767px) 100vw, 1280px"
-            priority
-            className={cx("reveal-plate", styles.plate)}
-          />
+          <div className={cx("grid-12", styles.heroGrid)}>
+            <div className={styles.heroCopy}>
+              <h1 className={cx("h1 reveal reveal-2", styles.title)}>
+                {service.name} in {business.address.city}
+              </h1>
+              <p className={cx("body-lg reveal reveal-6", styles.lead)}>
+                <SiblingText text={service.intro} />
+              </p>
+              <div className={cx("reveal reveal-7", styles.actions)}>
+                <a className={cx("btn btn--primary btn--lg btn--tel", styles.action)} href={`tel:${phone.e164}`}>
+                  <Phone size={16} strokeWidth={1.5} aria-hidden="true" />
+                  Call {phone.display}
+                </a>
+                <Link className={cx("btn btn--ghost btn--lg", styles.action)} href="/book">
+                  Book an appointment
+                </Link>
+              </div>
+            </div>
+            <div className={cx("reveal-plate", styles.heroPlate)}>
+              {/* TODO(client): photo — one shot per service (caption in services.ts `photo`) */}
+              <Plate
+                aspect="4/3"
+                aspectPhone="16/9"
+                stamp={service.name.toUpperCase()}
+                caption={service.photo}
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 500px"
+                priority
+              />
+            </div>
+          </div>
           <TicketStrip className={styles.ticket} />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="included-title">
-        <div className="container-tight">
-          <SectionRule
-            label={service.eyebrow}
-            cite={`${pad2(service.items.length)} items · Quoted on inspection`}
-          />
-          <h2 id="included-title" className={cx("h2", styles.h2)}>
-            What&apos;s included
+      <section className="section" aria-labelledby="details-title">
+        <div className="container-x">
+          <h2 id="details-title" className="sr-only">
+            {service.name} details
           </h2>
-          {/* Two-column ledger without numbers (§9.7 anatomy, §10.3). */}
-          <ul className={styles.items} role="list">
-            {service.items.map((item) => (
-              <li key={item} className={cx("ledger-row", styles.item)}>
-                <span className={cx("h4", styles.itemName)}>{item}</span>
-                <span className="value ledger-row__value">Quoted on inspection</span>
-              </li>
-            ))}
-          </ul>
-          {service.alsoServes ? (
-            <p className={cx("meta", styles.also)}>
-              Also serves: {service.alsoServes.join(", ")} —{" "}
-              <Link className="link-mono" href="/fleet">
-                Fleet &amp; commercial
-              </Link>
-            </p>
-          ) : null}
-
-          <h2 className={cx("h3", styles.h3)}>How it&apos;s quoted</h2>
-          <div className={styles.prose}>
-            {clauses.map((clause) => (
-              <p key={clause.n}>{clause.body}</p>
-            ))}
+          <div className={cx("grid-12", styles.details)}>
+            <div className={styles.col}>
+              <h3 className={cx("h3", styles.colTitle)}>{service.checklist.title}</h3>
+              <ul className={styles.checklist} role="list">
+                {service.checklist.items.map((item) => (
+                  <li key={item}>
+                    <Check className={styles.tick} size={18} strokeWidth={1.5} aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={styles.col}>
+              <h3 className={cx("h3", styles.colTitle)}>What we do</h3>
+              <ul className={styles.included} role="list">
+                {service.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {service.alsoServes ? (
+                <p className={styles.also}>
+                  Also: {service.alsoServes.join(" and ")}.{" "}
+                  <Link className="link-inline" href="/fleet">
+                    Trucks &amp; fleet
+                  </Link>
+                </p>
+              ) : null}
+            </div>
           </div>
-          <Link className={cx("link-mono", styles.link)} href="/#how-we-quote">
-            How we quote
-            <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-          </Link>
+        </div>
+      </section>
 
-          <h2 className={cx("h3", styles.h3)}>Related</h2>
+      <Process />
+
+      <Faq items={service.faqs} title={`${service.name}: common questions`} id="service-faq-title" />
+
+      <section className={cx("section", styles.relatedSection)} aria-labelledby="related-title">
+        <div className="container-x">
+          <h2 id="related-title" className={cx("h3", styles.relatedTitle)}>
+            Other services
+          </h2>
           <ul className={styles.related} role="list">
             {related.map((s) => (
               <li key={s.slug}>
-                <Link className="link-mono" href={`/services/${s.slug}`}>
+                <Link className={styles.relatedLink} href={`/services/${s.slug}`}>
                   {s.name}
+                  <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
-          {crossLinksSibling ? (
-            <p className={cx("meta", styles.sibling)}>
-              Sister shop:{" "}
-              <a className="link-mono" href={sibling.url} target="_blank" rel="noopener noreferrer">
-                {sibling.name}
-                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-              </a>{" "}
-              — {sibling.what}.
-            </p>
-          ) : null}
         </div>
       </section>
 

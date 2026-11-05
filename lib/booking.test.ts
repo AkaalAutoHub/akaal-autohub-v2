@@ -14,7 +14,7 @@ const base = {
   phone: "639-637-0009",
   email: "",
   vehicle: "2015 Honda Civic",
-  service: "maintenance",
+  service: "brakes",
   preferredDate: "",
   message: "",
   smsConsent: true,
