@@ -43,3 +43,8 @@ next-env.d.ts
 
 # brainstorming visual companion mockups
 .superpowers/
+
+# Cloudflare (OpenNext build output and local Wrangler state)
+.open-next/
+.wrangler/
+.dev.vars*

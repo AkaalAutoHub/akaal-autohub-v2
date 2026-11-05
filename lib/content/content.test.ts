@@ -155,8 +155,8 @@ describe("source rules", () => {
   });
 
   it("keeps hex colours in app/globals.css (plus the documented exceptions)", () => {
-    // ImageResponse and the theme-color meta tag cannot read CSS variables.
-    const exceptions = new Set(["app/globals.css", "app/opengraph-image.tsx", "app/layout.tsx"]);
+    // The theme-color meta tag cannot read CSS variables.
+    const exceptions = new Set(["app/globals.css", "app/layout.tsx"]);
     const hex = /(?<![\w&/-])#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})\b/i;
     const hits = sources
       .filter((f) => !exceptions.has(rel(f)))

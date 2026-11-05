@@ -1,0 +1,22 @@
+// Cloudflare Workers config for the OpenNext adapter (opennext.js.org/cloudflare).
+// Secrets such as GHL_WEBHOOK_URL are set in the Cloudflare dashboard, never here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "akaal-autohub",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "akaal-autohub"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

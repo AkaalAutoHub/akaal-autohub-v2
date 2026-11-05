@@ -41,10 +41,10 @@ app/                      routes (RSC by default)
   services/               index + [slug] (SSG via generateStaticParams)
   fleet/  about/  contact/  book/  privacy/  terms/
   api/book/route.ts       validate → forward to GHL (env GHL_WEBHOOK_URL)
-  sitemap.ts  robots.ts  opengraph-image.tsx
+  sitemap.ts  robots.ts  opengraph-image.png (static; regenerate from git history if copy changes)
 components/
   ui/                     primitives (Button, Eyebrow, SectionHeading, PhotoSlot…)
-  marketing/              composed sections (Hero, HowWeQuote, Services, Reviews…)
+  marketing/              composed sections (Hero, WhyUs, Services, Faq…)
   booking/                BookingForm
 lib/content/              business.ts · services.ts · reviews.ts · policy.ts — typed content,
                           the only place facts live. TODO(client) marks placeholders.
