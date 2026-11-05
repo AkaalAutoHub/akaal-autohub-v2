@@ -1,6 +1,10 @@
 # Akaal Auto Hub v2 — Design Spec
 
 Status: approved in conversation 2026-09-17 · Owner: Khushdeep Singh
+
+> **Superseded in part (2026-11-04)** by `2026-11-04-pit-stop-redesign-design.md`:
+> brand, design system, home layout and service structure. Content honesty rules,
+> booking via GoHighLevel, legal pages and the engineering stack still apply.
 Research: `docs/research/content-inventory.md`, `docs/research/maple-reference.md`
 
 ## 1. What this is
