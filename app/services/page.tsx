@@ -29,9 +29,8 @@ export default function ServicesPage() {
             </Eyebrow>
             <h1 className={cx("h1 reveal reveal-2", styles.title)}>Our services</h1>
             <p className={cx("body-lg reveal reveal-6", styles.lead)}>
-              Repairs, maintenance, tires and lift kits for cars, pickups and work trucks, and
-              detailing for everything up to semis and RVs. Pick a service to see what&apos;s
-              included.
+              One stop for engine work, transmission swaps, brakes, tires, lift kits and
+              detailing. Pick a service to see what&apos;s included.
             </p>
           </div>
           <TicketStrip className={styles.ticket} />

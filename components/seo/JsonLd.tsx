@@ -8,9 +8,8 @@ const businessId = `${business.url}/#business`;
 const websiteId = `${business.url}/#website`;
 
 /**
- * AutoRepair + LocalBusiness node. `geo`, `sameAs` and `openingHoursSpecification`
- * are left out until the client confirms them — a wrong coordinate, a stranger's
- * page or an invented schedule is worse than none.
+ * AutoRepair + LocalBusiness node. `geo` and hours come from the Google Business
+ * Profile; `sameAs` stays out until the client confirms the social accounts.
  */
 function localBusinessNode(): JsonLdObject {
   const { address } = business;
@@ -42,12 +41,15 @@ function localBusinessNode(): JsonLdObject {
   }
 
   if (business.hoursConfirmed && business.hours.length > 0) {
-    node.openingHoursSpecification = business.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days,
-      opens: h.open,
-      closes: h.close,
-    }));
+    // Closed days are omitted, which schema.org reads as closed.
+    node.openingHoursSpecification = business.hours
+      .filter((h) => h.open && h.close)
+      .map((h) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.dayOfWeek,
+        opens: h.open,
+        closes: h.close,
+      }));
   }
 
   const sameAs = [business.social.facebook, business.social.instagram].filter(

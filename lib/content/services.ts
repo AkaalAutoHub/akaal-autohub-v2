@@ -1,13 +1,16 @@
 /**
  * Services, named the way people search for them (see
- * docs/research/saskatoon-competitors.md). Every item in `items` comes from the
- * shop's own service list on the old site; nothing here is invented. Warning
- * signs are general automotive knowledge, not claims about the shop.
- * No prices except the $110 diagnostic (client decision).
+ * docs/research/saskatoon-competitors.md). Items come from the shop's own
+ * service list on the old site, plus the owner's 2026-11-16 notes (engine work,
+ * transmission swaps added; remote starters removed; brake pads and rotors named).
+ * Warning signs are general automotive knowledge, not claims about the shop.
+ * No prices except the $110 diagnostic and $110 shop rate (owner's figures).
  */
 
 export type ServiceSlug =
   | "diagnostics"
+  | "engine"
+  | "transmission"
   | "brakes"
   | "tires-wheels"
   | "oil-fluids"
@@ -17,8 +20,9 @@ export type ServiceSlug =
   | "starters-alternators"
   | "exhaust"
   | "lift-kits"
-  | "remote-starters"
   | "detailing";
+
+import { type Photo, photos } from "./photos";
 
 export type Faq = { q: string; a: string };
 
@@ -34,10 +38,10 @@ export type Service = {
   /** "Signs it needs attention", or a "why owners do it" list for upgrades. */
   checklist: { title: string; items: ReadonlyArray<string> };
   faqs: ReadonlyArray<Faq>;
-  /** Vehicle types served beyond cars and pickups. */
-  alsoServes?: ReadonlyArray<string>;
   /** Caption for the photo slot until the client's photo arrives. */
   photo: string;
+  /** Stock photo for the page until the shop's own arrives (see photos.ts). */
+  image?: Photo;
   seo: { title: string; description: string };
 };
 
@@ -50,12 +54,12 @@ export const services: ReadonlyArray<Service> = [
   {
     slug: "diagnostics",
     name: "Diagnostics",
-    summary: "$110 to find the problem, waived if we fix it the same visit.",
+    summary: "$110 to find the problem. Fee waived if we fix it in the same visit.",
     intro:
       "Warning light on, a new noise, or something just feels off? A diagnostic finds the real cause, so you know exactly what you're paying for before any repair.",
     items: [
       "Full diagnostic for $110",
-      "Fee waived when we do the repair the same visit",
+      "Diagnostic fee waived if we fix it in the same visit",
       "Written quote before any work",
     ],
     checklist: {
@@ -69,7 +73,7 @@ export const services: ReadonlyArray<Service> = [
     faqs: [
       {
         q: "How much is a diagnostic?",
-        a: "$110. If you have us do the repair the same visit, the $110 is waived.",
+        a: "$110, and the diagnostic fee is waived if we fix it in the same visit.",
       },
       {
         q: "What happens after the diagnostic?",
@@ -78,18 +82,80 @@ export const services: ReadonlyArray<Service> = [
     ],
     photo: "Lift 1 — diagnostics",
     seo: {
-      title: "Car Diagnostics in Saskatoon | Akaal Auto Hub",
+      title: "Car Diagnostics in Saskatoon | Akaal AutoHub",
       description:
-        "$110 diagnostic, waived when we do the repair the same visit. Find the real problem first, then get a written quote. Saskatoon, SK.",
+        "$110 diagnostic, and the fee is waived if we fix it in the same visit. Find the real problem first, then get a written quote. Saskatoon, SK.",
+    },
+  },
+  {
+    slug: "engine",
+    name: "Engine work",
+    summary: "Engine trouble diagnosed and repaired, with the price up front.",
+    intro:
+      "Check-engine light, rough running, a knock or a loss of power? We find the cause and quote the repair before we start.",
+    items: ["Engine repair", "Check-engine light diagnosis", "Written quote before any work"],
+    checklist: {
+      title: "Signs your engine needs a look",
+      items: [
+        "The check-engine light is on",
+        "Rough idle, misfires or stalling",
+        "Knocking or ticking noises",
+        "A loss of power",
+        "Oil or coolant leaks",
+      ],
+    },
+    faqs: [
+      {
+        q: "Is it safe to drive with the check-engine light on?",
+        a: "If it's flashing, stop driving and call us, because that usually means a misfire that can cause damage. If it's steady, book a diagnostic soon so a small problem doesn't become a big one.",
+      },
+      QUOTE_FIRST,
+    ],
+    photo: "Bay 1 — engine",
+    image: photos.tools,
+    seo: {
+      title: "Engine Repair in Saskatoon | Akaal AutoHub",
+      description:
+        "Engine diagnosis and repair in Saskatoon. $110 diagnostic, waived if we fix it in the same visit. Written quote before any work.",
+    },
+  },
+  {
+    slug: "transmission",
+    name: "Transmission swaps",
+    summary: "Transmission swaps, quoted in writing before we start.",
+    intro:
+      "When a transmission is past saving, a swap gets you back on the road. We diagnose it first, then quote the swap before any work starts.",
+    items: ["Transmission swaps", "Transmission diagnosis", "Written quote before any work"],
+    checklist: {
+      title: "Signs of transmission trouble",
+      items: [
+        "Slipping or delayed shifts",
+        "Grinding or clunking when it shifts",
+        "A burning smell or leaking fluid",
+        "A transmission warning light",
+      ],
+    },
+    faqs: [
+      {
+        q: "Do I need a new transmission?",
+        a: "Not always. A diagnostic tells you what's wrong first. If a swap is the right fix, you get a written quote before we start.",
+      },
+      QUOTE_FIRST,
+    ],
+    photo: "Bay 2 — transmission",
+    seo: {
+      title: "Transmission Swaps in Saskatoon | Akaal AutoHub",
+      description:
+        "Transmission swaps in Saskatoon. We diagnose first, then quote the swap in writing before any work starts. Book online or call.",
     },
   },
   {
     slug: "brakes",
     name: "Brakes",
-    summary: "Brake pads and rotors replaced and checked, done right.",
+    summary: "Brake pads and rotors replaced, with the price up front.",
     intro:
-      "Squealing, grinding or a soft pedal? We find out why, show you the quote, and replace only what your brakes actually need.",
-    items: ["Brake pad replacement", "Rotor replacement", "Brake checks as part of a diagnostic"],
+      "Squealing, grinding or a soft pedal? We check your brake pads and rotors, show you the quote, and replace only what your brakes actually need.",
+    items: ["Brake pad replacement", "Brake rotor replacement", "Brake checks as part of a diagnostic"],
     checklist: {
       title: "Signs your brakes need attention",
       items: [
@@ -105,13 +171,16 @@ export const services: ReadonlyArray<Service> = [
         q: "How do I know if I need new brakes?",
         a: "If you hear squealing or grinding, the pedal feels soft, or the vehicle pulls when you brake, bring it in. We'll check it and tell you what it needs before any work starts.",
       },
-      QUOTE_FIRST,
+      {
+        q: "Do I need new rotors with my brake pads?",
+        a: "Not always. We check the rotors when we replace your pads, and only quote new rotors if they need it.",
+      },
     ],
     photo: "Lift 2 — brakes",
     seo: {
-      title: "Brake Repair in Saskatoon | Akaal Auto Hub",
+      title: "Brake Repair in Saskatoon | Akaal AutoHub",
       description:
-        "Brake pad and rotor replacement in Saskatoon. Written quote before any work, and most jobs are done in 2–4 hours. Book online or call.",
+        "Brake pad and rotor replacement in Saskatoon. Written quote before any work, with quick turnarounds. Book online or call.",
     },
   },
   {
@@ -132,16 +201,17 @@ export const services: ReadonlyArray<Service> = [
     },
     faqs: [
       {
-        q: "Do you work on trucks?",
-        a: "Yes. Tires, wheels and spacers for cars, pickups and work trucks.",
+        q: "Do you do seasonal tire changeovers?",
+        a: "Yes. Book a time and we'll install and balance your tires.",
       },
       QUOTE_FIRST,
     ],
     photo: "Lift 2 — tires",
+    image: photos.tire,
     seo: {
-      title: "Tires & Wheel Balancing in Saskatoon | Akaal Auto Hub",
+      title: "Tires & Wheel Balancing in Saskatoon | Akaal AutoHub",
       description:
-        "Tire sales and installation, wheel balancing, alloy wheels and spacers in Saskatoon, for cars, pickups and work trucks. Book or call today.",
+        "Tire sales and installation, wheel balancing, alloy wheels and spacers in Saskatoon. Book online or call today.",
     },
   },
   {
@@ -166,14 +236,14 @@ export const services: ReadonlyArray<Service> = [
       },
       {
         q: "How long does it take?",
-        a: "Most jobs are done in 2–4 hours, depending on how busy the shop is and what else the vehicle needs.",
+        a: "We turn jobs around quickly, often the same day, depending on how busy the shop is and what else the vehicle needs.",
       },
     ],
     photo: "Bay 1 — oil change",
     seo: {
-      title: "Oil Changes in Saskatoon | Akaal Auto Hub",
+      title: "Oil Changes in Saskatoon | Akaal AutoHub",
       description:
-        "Oil and fluid changes in Saskatoon, by appointment. Most jobs are done in 2–4 hours, with a clear quote before we start. Book or call.",
+        "Oil and fluid changes in Saskatoon, by appointment, with quick turnarounds and a clear quote before we start. Book or call.",
     },
   },
   {
@@ -201,9 +271,9 @@ export const services: ReadonlyArray<Service> = [
     ],
     photo: "Lift 1 — suspension",
     seo: {
-      title: "Suspension Repair in Saskatoon | Akaal Auto Hub",
+      title: "Suspension Repair in Saskatoon | Akaal AutoHub",
       description:
-        "Suspension repair for cars, pickups and work trucks in Saskatoon. We inspect first and quote before any work. Book online or call.",
+        "Suspension repair for cars, SUVs and pickups in Saskatoon. We inspect first and quote before any work. Book online or call.",
     },
   },
   {
@@ -225,13 +295,13 @@ export const services: ReadonlyArray<Service> = [
     faqs: [
       {
         q: "Can you fix my heater before winter?",
-        a: "Yes. Book a diagnostic and we'll find the cause and quote the repair. Most jobs are done in 2–4 hours, depending on parts.",
+        a: "Yes. Book a diagnostic and we'll find the cause and quote the repair. Many repairs are done the same day, depending on parts.",
       },
       QUOTE_FIRST,
     ],
     photo: "Bay 1 — HVAC",
     seo: {
-      title: "Heating & A/C Repair in Saskatoon | Akaal Auto Hub",
+      title: "Heating & A/C Repair in Saskatoon | Akaal AutoHub",
       description:
         "Car and truck heating and air-conditioning repair in Saskatoon. Diagnostic first, written quote before any work. Book online or call.",
     },
@@ -261,7 +331,7 @@ export const services: ReadonlyArray<Service> = [
     ],
     photo: "Bay 1 — cooling",
     seo: {
-      title: "Radiator & Cooling Repair in Saskatoon | Akaal Auto Hub",
+      title: "Radiator & Cooling Repair in Saskatoon | Akaal AutoHub",
       description:
         "Radiator service and cooling system checks in Saskatoon. Stop overheating before it causes damage. Written quote before any work.",
     },
@@ -291,7 +361,7 @@ export const services: ReadonlyArray<Service> = [
     ],
     photo: "Bay 1 — electrical",
     seo: {
-      title: "Starter & Alternator Repair in Saskatoon | Akaal Auto Hub",
+      title: "Starter & Alternator Repair in Saskatoon | Akaal AutoHub",
       description:
         "Starter replacement and alternator repair in Saskatoon. We find the real cause first, so you only replace what failed. Book or call.",
     },
@@ -319,10 +389,11 @@ export const services: ReadonlyArray<Service> = [
       QUOTE_FIRST,
     ],
     photo: "Bay 2 — exhaust",
+    image: photos.sparks,
     seo: {
-      title: "Exhaust Replacement in Saskatoon | Akaal Auto Hub",
+      title: "Exhaust Replacement in Saskatoon | Akaal AutoHub",
       description:
-        "Exhaust replacement for cars, pickups and work trucks in Saskatoon, with a clear quote before we start. Book online or call.",
+        "Exhaust replacement for cars, SUVs and pickups in Saskatoon, with a clear quote before we start. Book online or call.",
     },
   },
   {
@@ -345,48 +416,19 @@ export const services: ReadonlyArray<Service> = [
     ],
     photo: "Bay 2 — lift kit",
     seo: {
-      title: "Lift & Levelling Kits in Saskatoon | Akaal Auto Hub",
+      title: "Lift & Levelling Kits in Saskatoon | Akaal AutoHub",
       description:
         "Lift kit and levelling kit installation for pickups and trucks in Saskatoon, plus wheel spacers. Written quote before we start.",
     },
   },
   {
-    slug: "remote-starters",
-    name: "Remote starters",
-    summary: "A warm vehicle on cold Saskatoon mornings.",
-    intro:
-      "A remote starter means a warm cab and clear windows before you head out. We install remote starters on cars and trucks.",
-    items: ["Remote starter installation"],
-    checklist: {
-      title: "Why get one",
-      items: [
-        "Warm up the engine and cab before you leave",
-        "Clear, defrosted windows on cold mornings",
-      ],
-    },
-    faqs: [
-      {
-        q: "Can you install a remote starter on my vehicle?",
-        a: "Most cars and trucks can take one. Call or book with your year, make and model, and we'll confirm and quote it.",
-      },
-    ],
-    photo: "Bay 1 — remote starter",
-    seo: {
-      title: "Remote Starter Installation in Saskatoon | Akaal Auto Hub",
-      description:
-        "Remote starter installation for cars and trucks in Saskatoon. Warm up before you head out. Call or book online for a quote.",
-    },
-  },
-  {
     slug: "detailing",
     name: "Detailing",
-    summary: "Interior and exterior detailing for cars, trucks, semis and RVs.",
+    summary: "Interior and exterior detailing, plus undercoating and rust proofing.",
     intro:
-      "Full interior and exterior detailing for daily drivers, work trucks, semis and RVs, plus undercoating and rust proofing for Saskatchewan roads. For ceramic coating as a specialty, see our sister shop Maple Auto Studio.",
+      "Full interior and exterior detailing, plus undercoating and rust proofing for Saskatchewan roads. For ceramic coating as a specialty, see our sister shop Maple Auto Studio.",
     items: [
       "Interior and exterior detailing",
-      "Semi truck detailing",
-      "RV detailing and wheel polish",
       "Engine bay detailing",
       "Headlight restoration",
       "Paint correction and sealant",
@@ -402,47 +444,27 @@ export const services: ReadonlyArray<Service> = [
       items: [
         "Getting a vehicle ready to sell or trade in",
         "A spring clean-up after winter salt",
-        "Work trucks, semis and RVs",
+        "Freshening up while it's in for a repair",
       ],
     },
     faqs: [
       {
-        q: "Do you detail semis and RVs?",
-        a: "Yes. Semi truck detailing, and RV detailing with wheel polish.",
+        q: "Can you detail my vehicle while it's in for repairs?",
+        a: "Yes. Ask when you book and we'll do the repair and the detailing in the same visit.",
       },
       {
         q: "Do you do paint correction?",
         a: "Yes: paint correction and sealant, and 2-step polishing. For ceramic coating, our sister shop Maple Auto Studio specializes in it.",
       },
     ],
-    alsoServes: ["Semi trucks", "RVs"],
     photo: "Detail bay",
     seo: {
-      title: "Car, Truck, Semi & RV Detailing in Saskatoon | Akaal Auto Hub",
+      title: "Car Detailing in Saskatoon | Akaal AutoHub",
       description:
-        "Interior and exterior detailing, engine bay, headlight restoration, undercoating and rust proofing in Saskatoon. Cars, trucks, semis and RVs.",
+        "Interior and exterior detailing, engine bay, headlight restoration, undercoating and rust proofing in Saskatoon. Book online or call.",
     },
   },
 ];
 
 export const serviceBySlug = (slug: string): Service | undefined =>
   services.find((s) => s.slug === slug);
-
-/** Trucks, semis and RVs (own route). Items are the verified detailing work. */
-export const fleet = {
-  eyebrow: "Trucks, semis & RVs",
-  name: "Semi truck and RV detailing",
-  summary: "Detailing for working trucks, semis and RVs, inside and out.",
-  items: [
-    "Semi truck interior and exterior detailing",
-    "RV detailing and wheel polish",
-    "Engine bay detailing",
-    "Undercarriage cleaning",
-    "Undercoating and rust proofing",
-  ],
-  seo: {
-    title: "Semi Truck & RV Detailing | Akaal Auto Hub Saskatoon",
-    description:
-      "Detailing for semi trucks and RVs in Saskatoon: interior, exterior, engine bay, undercarriage, undercoating and rust proofing. By appointment.",
-  },
-} as const;

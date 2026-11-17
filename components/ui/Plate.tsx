@@ -31,9 +31,6 @@ const MAPS_HREF = `https://www.google.com/maps/search/?${new URLSearchParams({
   query: business.address.mapsQuery,
 }).toString()}`;
 
-/** "2–4 hours" → "2–4 H" for the mono spec rows (MASTER §5.4). */
-const monoHours = (s: string) => s.replace(/\s*hours?$/i, " H");
-
 /** By ledger number, so reordering policy.ts cannot relabel the plate rows. */
 const clause = (n: "01" | "02" | "05") => policy.find((c) => c.n === n)!;
 
@@ -143,7 +140,7 @@ export function Plate(props: Props) {
             <span className="plate__sep" aria-hidden="true">
               ·
             </span>
-            <span className="value">{monoHours(business.policies.typicalTurnaround)}</span>
+            <span className="value">{clause("05").value}</span>
           </div>
         </div>
         <span className="plate__caption">{caption}</span>

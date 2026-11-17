@@ -72,15 +72,29 @@ export default async function ServicePage({ params }: Props) {
               </div>
             </div>
             <div className={cx("reveal-plate", styles.heroPlate)}>
-              {/* TODO(client): photo — one shot per service (caption in services.ts `photo`) */}
-              <Plate
-                aspect="4/3"
-                aspectPhone="16/9"
-                stamp={service.name.toUpperCase()}
-                caption={service.photo}
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 500px"
-                priority
-              />
+              {/* TODO(client): photo — one shot per service (caption in services.ts `photo`).
+                  Stock photos are captioned with the service name, never a bay. */}
+              {service.image ? (
+                <Plate
+                  aspect="4/3"
+                  aspectPhone="16/9"
+                  stamp={service.name.toUpperCase()}
+                  caption={service.name}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 500px"
+                  priority
+                  src={service.image.src}
+                  alt={service.image.alt}
+                />
+              ) : (
+                <Plate
+                  aspect="4/3"
+                  aspectPhone="16/9"
+                  stamp={service.name.toUpperCase()}
+                  caption={service.photo}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 500px"
+                  priority
+                />
+              )}
             </div>
           </div>
           <TicketStrip className={styles.ticket} />
@@ -111,14 +125,6 @@ export default async function ServicePage({ params }: Props) {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              {service.alsoServes ? (
-                <p className={styles.also}>
-                  Also: {service.alsoServes.join(" and ")}.{" "}
-                  <Link className="link-inline" href="/fleet">
-                    Trucks &amp; fleet
-                  </Link>
-                </p>
-              ) : null}
             </div>
           </div>
         </div>

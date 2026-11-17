@@ -12,7 +12,7 @@ import { hero, homeFaqs, howItWorks, whyUs } from "./home";
 import { privacy, terms } from "./legal";
 import { policy, policyFootnote, policySource, ticketStrip } from "./policy";
 import { reviews } from "./reviews";
-import { fleet, services } from "./services";
+import { services } from "./services";
 
 /** Every string reachable from a value, so new fields are covered automatically. */
 const strings = (value: unknown): string[] => {
@@ -25,7 +25,6 @@ const strings = (value: unknown): string[] => {
 const marketing = strings({
   business,
   services,
-  fleet,
   reviews,
   policy,
   policyFootnote,
@@ -50,9 +49,14 @@ const BANNED = [
   /\b99\s?%/,
   /100\s?% satisfaction/i,
   /one auto body/i,
-  // Semis and RVs are verified for detailing only. Don't imply repairs until the owner confirms.
-  /repair\w*\s+(?:for\s+|on\s+)?(?:semis?|semi[-\s]trucks?|rvs?)\b/i,
-  /\b(?:semi[-\s]?trucks?|semis|rvs?)\s+repairs?\b/i,
+  // Struck by the owner on 2026-11-16: no trucks/semis/RVs positioning, no remote
+  // starters, and no "2–4 hours" turnaround.
+  /\bsemis?\b|semi[-\s]?trucks?/i,
+  /\bRVs?\b/,
+  /remote[-\s]?start/i,
+  /\b2\s*[–-]\s*4\s*h/i,
+  // The brand is one word: "AutoHub".
+  /auto hub/i,
 ];
 
 describe("claims", () => {
@@ -61,19 +65,21 @@ describe("claims", () => {
   });
 });
 
-// The shop publishes one price ($110 diagnostic) and one policy threshold
-// ($1,000 deposit). Any other dollar amount is a price the client hasn't approved.
+// The shop publishes one figure, $110 (the diagnostic and the hourly shop rate), and
+// one policy threshold ($1,000 deposit). Any other dollar amount is unapproved.
 const ALLOWED_AMOUNTS = new Set(["$110", "$110.00", "$1,000"]);
-const amountsIn = (text: string) => text.match(/\$\s?\d[\d,]*(?:\.\d{2})?/g) ?? [];
+// Thousands separators only between digit groups, so "$110, and…" reads as $110.
+const amountsIn = (text: string) => text.match(/\$\s?\d{1,3}(?:,\d{3})*(?:\.\d{2})?/g) ?? [];
 
 describe("pricing", () => {
-  it("only ever prints the $110 diagnostic and the $1,000 deposit threshold", () => {
+  it("only ever prints $110 (diagnostic, shop rate) and the $1,000 deposit threshold", () => {
     const stray = marketing.flatMap(amountsIn).filter((a) => !ALLOWED_AMOUNTS.has(a));
     expect(stray).toEqual([]);
   });
 
   it("uses the same figure everywhere the diagnostic is mentioned", () => {
     expect(business.policies.diagnosticFee).toBe(110);
+    expect(business.policies.shopRate).toBe(110);
     expect(business.policies.depositThreshold).toBe(1000);
   });
 });
@@ -85,6 +91,20 @@ describe("business facts", () => {
 
   it("publishes no hours until they are confirmed", () => {
     if (!business.hoursConfirmed) expect(business.hours).toEqual([]);
+  });
+
+  it("lists valid opening hours, with Saturday open", () => {
+    const hhmm = /^([01]\d|2[0-3]):[0-5]\d$/;
+    for (const h of business.hours) {
+      expect(h.dayOfWeek.length, h.days).toBeGreaterThan(0);
+      if (h.open || h.close) {
+        expect(h.open, h.days).toMatch(hhmm);
+        expect(h.close, h.days).toMatch(hhmm);
+        expect(h.open! < h.close!, h.days).toBe(true);
+      }
+    }
+    const sat = business.hours.find((h) => h.dayOfWeek.includes("Saturday"));
+    expect(sat?.open).toBeTruthy();
   });
 
   it("dates the Terms from the quoting policy's source", () => {

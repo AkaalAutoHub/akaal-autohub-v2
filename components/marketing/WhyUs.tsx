@@ -1,4 +1,4 @@
-import { ClipboardCheck, Clock, Sparkles, Truck, type LucideIcon } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, Clock, Wrench, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cx } from "@/lib/cx";
@@ -7,9 +7,9 @@ import styles from "./WhyUs.module.css";
 
 const ICONS: Record<WhyPoint["icon"], LucideIcon> = {
   quote: ClipboardCheck,
-  truck: Truck,
+  wrench: Wrench,
   clock: Clock,
-  sparkle: Sparkles,
+  calendar: CalendarCheck,
 };
 
 /** "Why choose us": the section every Saskatoon shop site has, with verified points only. */

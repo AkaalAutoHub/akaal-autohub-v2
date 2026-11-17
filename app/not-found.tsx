@@ -15,9 +15,8 @@ export const metadata: Metadata = {
 };
 
 const destinations = [
-  { href: "/services", label: "Services", note: "Maintenance, repair, performance and detailing." },
+  { href: "/services", label: "Services", note: "Engine work, brakes, tires, lift kits and detailing." },
   { href: "/#how-it-works", label: "How it works", note: "Diagnose, quote, fix — in that order." },
-  { href: "/fleet", label: "Trucks & fleet", note: "Semi truck and RV detailing." },
   { href: "/book", label: "Book a diagnostic", note: "Tell us what's wrong. We confirm the time by text." },
   { href: "/contact", label: "Contact", note: "Address, phone and directions." },
 ] as const;

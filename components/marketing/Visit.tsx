@@ -1,34 +1,28 @@
-import { Plate } from "@/components/ui/Plate";
+import Image from "next/image";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { cx } from "@/lib/cx";
-import { business } from "@/lib/content/business";
+import { photos } from "@/lib/content/photos";
 import { NapPlate } from "./NapPlate";
 import styles from "./Visit.module.css";
 
-/** NAP plate beside the map slot, on surface so the page steps surface → band (MASTER §10.1 Visit). */
+/**
+ * Visit (MASTER §10.1): the NAP plate, full width, as a frosted panel over a
+ * darkened photo — the same full-bleed pattern as the hero and Saturday band.
+ * Dark in both themes (.on-band); the photo is background, so it skips <Plate>.
+ */
 export function Visit() {
-  const { address } = business;
   return (
-    <section className={cx("section margin-line", styles.section)} aria-labelledby="visit-title">
-      <div className="ledger-bg" aria-hidden="true" />
-      <div className={cx("container-x", styles.inner)}>
-        <h2 id="visit-title" className="sr-only">
-          Visit us
+    <section className={cx("section on-band", styles.section)} aria-labelledby="visit-title">
+      <div className={styles.media} aria-hidden="true">
+        <Image src={photos.tools.src} alt="" fill sizes="100vw" className={styles.img} />
+        <div className={styles.scrim} />
+      </div>
+      <div className="container-x">
+        <SectionRule label="Visit us" cite="Open Saturdays" />
+        <h2 id="visit-title" className={cx("h2", styles.title)}>
+          Come see us.
         </h2>
-        <SectionRule label="Visit us" cite="By appointment" />
-        <div className={cx("grid-12", styles.grid)}>
-          <NapPlate className={styles.nap} />
-          {/* TODO(client): photo — shot #5 (bay door / street frontage for the map slot) */}
-          <Plate
-            variant="map"
-            aspect="4/3"
-            aspectPhone="16/9"
-            stamp={address.unit.toUpperCase()}
-            caption={address.street}
-            sizes="(max-width: 767px) 100vw, 58vw"
-            className={styles.map}
-          />
-        </div>
+        <NapPlate wide className={styles.nap} />
       </div>
     </section>
   );

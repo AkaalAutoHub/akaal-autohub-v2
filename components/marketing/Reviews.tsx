@@ -12,9 +12,10 @@ const googleUrl = business.social.google;
 /** Stepped two-row editorial on surface (MASTER §10.1 Reviews). */
 export function Reviews() {
   // MASTER fixes which review leads; reviews.ts order is not the layout order.
-  const lead = reviews.find((r) => r.id === "cora-peters");
-  const follow = reviews.find((r) => r.id === "emily-bishop");
-  const cite = "From our customers";
+  const lead = reviews.find((r) => r.id === "rajneesh-kumar");
+  const follow = reviews.find((r) => r.id === "cora-peters");
+  const { stars, count } = business.googleRating;
+  const cite = `${stars} on Google · ${count} reviews`;
 
   return (
     <section className="section" aria-labelledby="reviews-title">
@@ -24,7 +25,9 @@ export function Reviews() {
         </h2>
         <SectionRule label="What customers say" cite={cite} />
         <div className={cx("grid-12", styles.grid)}>
-          <p className={cx("meta", styles.note)}>Real reviews from people who brought their vehicles in.</p>
+          <p className={cx("meta", styles.note)}>
+            Rated {stars} on Google by {count} customers.
+          </p>
           {lead ? (
             <Reveal className={styles.leadCell}>
               <Review review={lead} size="lead" />
@@ -36,7 +39,7 @@ export function Reviews() {
               {googleUrl ? (
                 <p className={styles.more}>
                   <a className="link-mono" href={googleUrl} target="_blank" rel="noopener noreferrer">
-                    All reviews on Google
+                    Read all {count} reviews on Google
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </p>

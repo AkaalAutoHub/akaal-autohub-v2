@@ -24,7 +24,9 @@ export function Review({ review, size, className }: Props) {
         <p>{lastCompleteSentence(review.quote)}</p>
       </blockquote>
       <figcaption className="meta">
-        {review.name} · {review.service}
+        {[review.name, review.service, review.source === "google" ? "Google review" : null]
+          .filter(Boolean)
+          .join(" · ")}
       </figcaption>
     </figure>
   );

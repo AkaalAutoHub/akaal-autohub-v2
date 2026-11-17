@@ -53,3 +53,57 @@
   flex-direction: column;
   gap: 4px;
 }
+/* Day | time, aligned; Saturday is called out (owner: "Emphasize open on Saturdays"). */
+.hoursRow {
+  display: grid;
+  grid-template-columns: 10ch 1fr;
+  column-gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.hoursSat {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+.address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.directions {
+  margin-top: 12px;
+  min-height: 44px;
+}
+/* Full-width layout: two columns on tablets, all five rows side by side from 1200px. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .wide .row:nth-child(2) {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .wide {
+    display: grid;
+    grid-template-columns: auto auto auto auto minmax(0, 1fr);
+  }
+  .wide .row {
+    padding: 0 28px;
+    border-top: 0;
+    border-left: 1px solid var(--color-rule);
+  }
+  .wide .row:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .wide .row:last-child {
+    padding-right: 0;
+  }
+  .wide .phone,
+  .wide .hoursRow {
+    white-space: nowrap;
+  }
+}

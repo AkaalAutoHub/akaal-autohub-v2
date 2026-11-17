@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { business } from "./content/business";
 
 type PageMeta = {
-  /** Runs through the root layout's "%s | Akaal Auto Hub" template unless given as `{ absolute }`. */
+  /** Runs through the root layout's "%s | Akaal AutoHub" template unless given as `{ absolute }`. */
   title: string | { absolute: string };
   description: string;
   /** Route path such as "/services/detailing"; resolved against `metadataBase`. */

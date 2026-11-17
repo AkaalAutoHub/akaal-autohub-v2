@@ -26,7 +26,7 @@ export function Services({ full = false }: Props) {
             id="services-title"
             label="Services"
             title="What we work on"
-            lead="Oil changes to lift kits, on cars, pickups and work trucks. Every job starts with a clear quote."
+            lead="Engine work to lift kits, all under one roof. Every job starts with a clear quote."
           />
         )}
         <ul className={cx(styles.grid, full && styles.gridFull)} role="list">

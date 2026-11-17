@@ -13,7 +13,6 @@ import styles from "./Nav.module.css";
 
 const links = [
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Trucks & fleet", href: "/fleet" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -28,6 +27,9 @@ export function Nav() {
   const { phone } = business;
   const [panelOpen, setPanelOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Home only: the bar sits clear over the hero photo until the page scrolls (Maple pattern).
+  const overHero = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
   const servicesItemRef = useRef<HTMLLIElement>(null);
   const servicesLinkRef = useRef<HTMLAnchorElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -38,6 +40,15 @@ export function Nav() {
   const current = (href: string) => (pathname === href ? "page" : undefined);
   const servicesCurrent = pathname.startsWith("/services") ? "page" : undefined;
   const closeDrawer = () => setDrawerOpen(false);
+
+  useEffect(() => {
+    if (!overHero) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overHero]);
+  const clear = overHero && !scrolled && !drawerOpen;
 
   // Services panel: Escape and outside click close it (hover/focus leaving is handled on the <li>).
   useEffect(() => {
@@ -114,7 +125,7 @@ export function Nav() {
 
   return (
     <>
-      <header className={styles.nav}>
+      <header className={cx(styles.nav, clear && cx("on-band", styles.clear))}>
         <nav className={cx("container-x", styles.row)} aria-label="Primary">
           <Link className="wordmark" href="/">
             {business.name}

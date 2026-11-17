@@ -1,21 +1,34 @@
-/* .ledger-bg needs a stacking context on the section and a raised content wrapper (MASTER §6.2). */
+/* Visit: frosted NAP panel over a darkened full-bleed photo. */
 .section {
   position: relative;
+  overflow: hidden;
   isolation: isolate;
 }
-.inner {
-  position: relative;
-  z-index: 1;
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-band);
 }
-.grid {
-  row-gap: 24px;
-  align-items: start;
+.img {
+  object-fit: cover;
+  object-position: 50% 40%;
 }
-@media (min-width: 768px) {
-  .nap {
-    grid-column: 1 / 6;
-  }
-  .map {
-    grid-column: 6 / 13;
-  }
+.scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-band) 55%, transparent) 0%, transparent 35%),
+    color-mix(in srgb, var(--color-band) 72%, transparent);
+}
+.title {
+  margin-top: 32px;
+}
+/* Two-class selector so it wins over NapPlate's own .nap fill. */
+.section .nap {
+  margin-top: 40px;
+  background: color-mix(in srgb, var(--color-band) 62%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-color: color-mix(in srgb, var(--color-band-fg) 22%, transparent);
 }

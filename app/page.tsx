@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { Faq } from "@/components/marketing/Faq";
-import { FleetBand } from "@/components/marketing/FleetBand";
 import { Hero } from "@/components/marketing/Hero";
 import { Process } from "@/components/marketing/Process";
 import { Reviews } from "@/components/marketing/Reviews";
+import { SaturdayBand } from "@/components/marketing/SaturdayBand";
 import { Services } from "@/components/marketing/Services";
 import { Visit } from "@/components/marketing/Visit";
 import { WhyUs } from "@/components/marketing/WhyUs";
@@ -27,7 +27,7 @@ export default function HomePage() {
       <WhyUs />
       <Services />
       <Process />
-      <FleetBand />
+      <SaturdayBand />
       <Reviews />
       <Visit />
       <Faq items={homeFaqs} />

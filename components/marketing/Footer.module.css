@@ -110,3 +110,22 @@
     grid-row: 1;
   }
 }
+/* Weekly hours under the NAP; Saturday is called out (owner: "Emphasize open on Saturdays"). */
+.footer .hours {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.hoursRow {
+  display: grid;
+  grid-template-columns: 9ch 1fr;
+  column-gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.footer .hoursSat {
+  color: var(--color-accent);
+}

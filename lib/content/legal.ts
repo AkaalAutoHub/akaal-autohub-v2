@@ -19,6 +19,10 @@
  * - Privacy §1: "in-person" (adverb) corrected to "in person". The SMS consent
  *   block in Privacy §3 is verbatim and untouched, including its "in-person".
  * - The old <em> around act names (PIPEDA, CASL) is dropped: the site sets no italic.
+ * - 2026-11-16: Privacy gains "Cookies & Analytics" because the site now loads
+ *   Google Tag Manager. Terms §3 drops "typically 2–4 hours" (the owner struck that
+ *   claim) for the owner's "quick turnarounds, even same-day repairs".
+ *   TODO(client): owner to review both edits.
  */
 
 import { business } from "./business";
@@ -69,7 +73,7 @@ export const privacy: LegalDocument = {
   slug: "privacy",
   title: "Privacy Policy",
   description: `How ${co} collects, uses and protects your personal information, including SMS consent, under PIPEDA and CASL.`,
-  updated: "2026-06-30",
+  updated: "2026-11-16",
   intro: [
     {
       type: "paragraph",
@@ -154,6 +158,20 @@ export const privacy: LegalDocument = {
         {
           type: "paragraph",
           text: "These providers process information on our behalf and are contractually required to protect your data and use it only for the purposes we've authorized. They do not use your information for their own marketing purposes.",
+        },
+      ],
+    },
+    {
+      id: "cookies-analytics",
+      heading: "Cookies & Analytics",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Our website uses Google Tag Manager, a service provided by Google, to load analytics and measurement tools. These tools may use cookies or similar technologies to collect information about how you use our website, such as the pages you visit, the type of device and browser you use, and how you found us. This information is used to understand and improve our website and does not include the details you enter in our booking form.",
+        },
+        {
+          type: "paragraph",
+          text: "You can block or delete cookies in your browser settings. You can also opt out of Google Analytics with Google's browser add-on at [tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout).",
         },
       ],
     },
@@ -276,7 +294,7 @@ export const terms: LegalDocument = {
       blocks: [
         {
           type: "paragraph",
-          text: `${co} operates by appointment. We ask that you arrive at your scheduled time; late arrivals may result in rescheduling. After-hours vehicle drop-off may be available — ask our team for details. We make reasonable efforts to complete services within the estimated timeframe (typically ${policies.typicalTurnaround}), but completion times can vary based on parts availability and the scope of work required.`,
+          text: `${co} operates by appointment. We ask that you arrive at your scheduled time; late arrivals may result in rescheduling. After-hours vehicle drop-off may be available — ask our team for details. We aim for quick turnarounds, and many repairs are completed the same day, but completion times can vary based on parts availability and the scope of work required.`,
         },
       ],
     },

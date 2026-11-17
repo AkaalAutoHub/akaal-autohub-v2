@@ -8,6 +8,16 @@
   -webkit-backdrop-filter: blur(12px) saturate(1.1);
   backdrop-filter: blur(12px) saturate(1.1);
   border-bottom: 1px solid var(--color-hairline);
+  transition:
+    background-color var(--dur-fast) var(--ease-precise),
+    border-color var(--dur-fast) var(--ease-precise);
+}
+/* Over the home hero: no fill, no rule, no blur — the photo shows through. */
+.nav.clear {
+  background: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .row {
   display: flex;

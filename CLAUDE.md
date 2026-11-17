@@ -15,20 +15,24 @@ Marketing site for **Akaal Auto Hub**, an independent auto repair shop at Unit 1
 — the Maple source is not in this repo) — same owner, same engineering conventions
 and quality bar, its own visual identity.
 
-Positioning: a plain-spoken local shop for **cars, trucks, semis and RVs**, written
-in the style and section order of the Saskatoon shops in
-`docs/research/saskatoon-competitors.md`: hero → why us → services → how it works →
-trucks & fleet → reviews → visit → FAQ → call/book. The quoting policy ($110
-diagnostic waived when repaired the same visit · written quote · nothing beyond it
-without OK · most jobs 2–4 h) is the "How it works" section, said plainly — no
-legal framing ("TERMS §", ledger wording). No stats band. No unverified claims.
-All copy lives in `lib/content/` (`home.ts`, `services.ts`, `policy.ts`, `business.ts`).
+Brand: **Akaal AutoHub** — "AutoHub" is one word (owner, 2026-11-16; a test blocks
+"Auto Hub"). The legal name stays `business.legalName`.
+
+Positioning: a plain-spoken **one-stop auto shop** in Saskatoon that is **open
+Saturdays** (emphasize it), written in the style and section order of the Saskatoon
+shops in `docs/research/saskatoon-competitors.md`: hero → why us → services → how it
+works → Saturday hours band → reviews → visit → FAQ → call/book. The quoting policy
+(diagnostic fee waived if we fix it in the same visit · written quote · nothing beyond
+it without OK · quick turnarounds, even same-day repairs) is the "How it works"
+section, said plainly — no legal framing ("TERMS §", ledger wording). No stats band.
+No unverified claims. All copy lives in `lib/content/` (`home.ts`, `services.ts`,
+`policy.ts`, `business.ts`); hours formatting lives in `lib/hours.ts`.
 
 ## Stack (locked)
 
 Next.js 16 App Router · React 19 · TypeScript · Tailwind v4 (`@theme` tokens in
 `app/globals.css`) · framer-motion · lucide-react (1.5px stroke) · React Hook Form +
-Zod · `next/font/google`. Hosting: Vercel Hobby. Booking: form → GoHighLevel inbound
+Zod · `next/font/google`. Hosting: Cloudflare Workers via OpenNext (`wrangler.jsonc`; no filesystem at runtime). Booking: form → GoHighLevel inbound
 webhook. **No Supabase, no admin, no auth, no DB in this build.**
 
 ## Structure
@@ -36,10 +40,10 @@ webhook. **No Supabase, no admin, no auth, no DB in this build.**
 ```
 app/                      routes (RSC by default)
   globals.css             ALL design tokens — never hex literals in components
-  layout.tsx              fonts, metadata, JSON-LD, theme init
+  layout.tsx              fonts, metadata, JSON-LD, theme init, Google Tag Manager (gtmId in lib/site.ts)
   page.tsx                home
   services/               index + [slug] (SSG via generateStaticParams)
-  fleet/  about/  contact/  book/  privacy/  terms/
+  about/  contact/  book/  privacy/  terms/   (/fleet redirects to /services)
   api/book/route.ts       validate → forward to GHL (env GHL_WEBHOOK_URL)
   sitemap.ts  robots.ts  opengraph-image.png (static; regenerate from git history if copy changes)
 components/
@@ -52,6 +56,19 @@ lib/                      utilities, zod schemas
 design-system/MASTER.md   design source of truth
 public/                   logo, fonts if self-hosted, static assets
 ```
+
+## Photos & home hero
+
+- Home hero follows the Maple site: full-bleed photo with the copy bottom-left
+  on a scrim, dark in both themes (`.on-band`); the nav goes clear over it on
+  `/` until the page scrolls. The Saturday band is the same pattern.
+- Photos live in `lib/content/photos.ts`. The current four are **Pexels stock**
+  (not this shop): captions describe what is shown, never a bay or address.
+  Swap in the shop's own photos when they arrive.
+- Workers can't resize images, so each photo is pre-exported to
+  `public/photos/<name>-{640,960,1280,1920,2560}.webp` and `lib/image-loader.ts`
+  (next.config `images.loaderFile`) picks the size. `src` is the extension-less
+  base path, e.g. `/photos/sparks`. New photos need the same five exports.
 
 ## Code conventions
 
@@ -77,7 +94,8 @@ public/                   logo, fonts if self-hosted, static assets
 emoji icons · three-equal-card grids as an entire section · centered headline + two
 pill buttons + gradient blob hero · `rounded-xl` on everything · default shadcn
 theming · "premium car care" marketing-speak · stat bands · any dollar amount other
-than the $110 diagnostic and the $1,000 deposit threshold (enforced by the tests).
+than $110 (diagnostic fee and hourly shop rate) and the $1,000 deposit threshold
+(enforced by the tests).
 
 **Required:** a dominant element per section, supporting elements, breathing room ·
 typographic contrast (confident display, quiet body) · warm graphite surfaces,
@@ -89,16 +107,15 @@ the design must look finished with zero photos and get better when they arrive.
 - Verified facts only (see `docs/research/content-inventory.md` §1–2). The old
   site's claims (1000+ customers, 24/7, mobile app, carbon-neutral, 99%) are
   **cut** until the client signs off in writing — do not reintroduce them.
-- Hours are unconfirmed → render "by appointment, call to book" until
-  `business.hoursConfirmed` is true.
+- Hours come from the Google Business Profile (Mon–Fri 9:30–6:30, Sat 10–4:30,
+  Sun closed, checked 2026-11-16). Saturday is highlighted wherever hours render.
 - Reviews: only `lib/content/reviews.ts`. The "One Auto Body" review stays out.
 - Legal: already ported from the old site into `lib/content/legal.ts` (source of
   truth now); keep the GHL/AppointWise disclosure and SMS consent language.
-- Semis and RVs are verified for **detailing only**. Say "repairs for cars and
-  trucks, detailing up to semis and RVs" — never imply semi/RV mechanical repair
-  until the owner confirms it (a test blocks "semi repair" phrasing).
+- Owner removed (2026-11-16): the trucks/semis/RVs positioning and fleet page,
+  remote starters, and the "most jobs in 2–4 hours" claim. Tests block all three.
 - Detailing overlaps Maple on purpose (client decision). Differentiate by angle:
-  Akaal = detailing alongside service work + fleet; Maple = specialist finish.
+  Akaal = detailing alongside service work; Maple = specialist finish.
   Cross-link to Maple from the detailing page.
 
 ## Local dev

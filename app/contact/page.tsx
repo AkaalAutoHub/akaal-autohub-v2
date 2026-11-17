@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { NapPlate } from "@/components/marketing/NapPlate";
-import { Plate } from "@/components/ui/Plate";
 import { SectionRule } from "@/components/ui/SectionRule";
 import { TicketStrip } from "@/components/ui/TicketStrip";
 import { cx } from "@/lib/cx";
@@ -43,24 +42,12 @@ export default function ContactPage() {
           <h2 id="find-us-title" className="sr-only">
             Find us
           </h2>
-          <div className={cx("grid-12", styles.grid)}>
-            <NapPlate className={styles.nap} />
-            {/* TODO(client): photo — shot #5 (bay door / street frontage for the map slot) */}
-            <Plate
-              variant="map"
-              aspect="4/3"
-              aspectPhone="16/9"
-              stamp={address.unit.toUpperCase()}
-              caption={address.street}
-              sizes="(max-width: 767px) 100vw, 58vw"
-              className={styles.map}
-            />
-          </div>
+          <NapPlate wide />
           <div className={styles.directions}>
             <h2 className="h3">Directions</h2>
             {/* TODO(client): two sentences of directions (landmarks, which door, where to park). Until then: the address only. */}
             <p className={styles.directionsBody}>
-              {address.line}. Open in Google Maps above for turn-by-turn directions.
+              {address.line}. Use &ldquo;Get directions&rdquo; above for turn-by-turn directions.
             </p>
           </div>
         </div>

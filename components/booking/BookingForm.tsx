@@ -55,7 +55,7 @@ function Form() {
     },
   });
 
-  // `?type=fleet` from the fleet page. Read after mount so the static HTML carries the full form and hydration keeps whatever was typed.
+  // `?type=<service slug>` from a link. Read after mount so the static HTML carries the full form and hydration keeps whatever was typed.
   useEffect(() => {
     const type = new URLSearchParams(window.location.search).get("type");
     if (isServiceOption(type)) setValue("service", type);

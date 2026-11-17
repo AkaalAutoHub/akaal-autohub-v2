@@ -26,7 +26,8 @@ export type PolicyClause = {
 
 export const policySource = {
   label: "SOURCE: TERMS OF SERVICE §2–3",
-  updated: "2026-06-30",
+  // Bumped when the owner struck the "2–4 hours" turnaround (2026-11-16).
+  updated: "2026-11-16",
   href: "/terms#quotes",
 } as const;
 
@@ -71,9 +72,9 @@ export const policy: ReadonlyArray<PolicyClause> = [
     n: "05",
     title: "Turnaround",
     body:
-      "Most jobs are done in two to four hours. If parts change that, we tell you before you agree, not after.",
+      "Quick turnarounds, even same-day repairs. If parts change the timing, we tell you before you agree, not after.",
     cite: "TERMS §3",
-    value: "TYPICAL 2–4 H",
+    value: "SAME-DAY REPAIRS",
   },
 ];
 
@@ -81,13 +82,12 @@ export const policy: ReadonlyArray<PolicyClause> = [
 export const policyFootnote =
   "Quotes over $1,000 may require a deposit. Payment is due on completion unless arranged in advance.";
 
-/** Quick facts under each hero (verified). The $110 is the one price the shop publishes. */
+/** Quick facts under each hero, in the owner's words (2026-11-16). */
 export const ticketStrip = [
-  "$110 diagnostic, waived if we fix it",
-  "Written quote before any work",
-  "Most jobs done in 2–4 hours",
-  "Cars, trucks, semis & RVs",
+  "Diagnostic fee waived if we fix it in the same visit",
+  "Open Saturdays",
+  "Quick turnarounds, even same-day repairs",
   "Unit 10, 331 60th St E",
 ] as const;
 
-export const ticketStripPhone = [0, 1, 3] as const;
+export const ticketStripPhone = [0, 1, 2] as const;

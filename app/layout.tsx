@@ -5,7 +5,7 @@ import { Footer } from "@/components/marketing/Footer";
 import { Nav } from "@/components/marketing/Nav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { business } from "@/lib/content/business";
-import { siteDescription, siteTitle } from "@/lib/site";
+import { gtmId, siteDescription, siteTitle } from "@/lib/site";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -48,6 +48,12 @@ export const viewport: Viewport = {
 };
 
 /**
+ * Google Tag Manager, exactly as Google's "Install manually" snippet: the async
+ * loader plus the dataLayer/gtag bootstrap, first thing in <head> on every page.
+ */
+const gtmInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
+
+/**
  * Runs before paint: stamps html.js (the gate for the <Reveal> hidden state,
  * MASTER §7.2) and applies the stored or preferred theme so there is no flash.
  */
@@ -65,6 +71,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
+        <script dangerouslySetInnerHTML={{ __html: gtmInit }} />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <noscript>
           <style>{noScriptCss}</style>

@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/", "weekly", 1),
     entry("/services", "monthly", 0.9),
     ...services.map((s) => entry(`/services/${s.slug}`, "monthly", 0.8)),
-    entry("/fleet", "monthly", 0.7),
     entry("/book", "monthly", 0.8),
     entry("/contact", "monthly", 0.7),
     entry("/about", "yearly", 0.6),

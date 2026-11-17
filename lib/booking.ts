@@ -10,7 +10,6 @@ import { services } from "./content/services";
 
 export const SERVICE_OPTIONS = [
   ...services.map((s) => ({ value: s.slug, label: s.name })),
-  { value: "fleet", label: "Fleet & commercial" },
   { value: "not-sure", label: "Not sure" },
 ] as const;
 

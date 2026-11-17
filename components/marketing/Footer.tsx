@@ -4,11 +4,11 @@ import { Mark } from "@/components/ui/Mark";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cx } from "@/lib/cx";
 import { business } from "@/lib/content/business";
+import { formatRange, saturday } from "@/lib/hours";
 import styles from "./Footer.module.css";
 
 const pages = [
   { label: "Services", href: "/services" },
-  { label: "Trucks & fleet", href: "/fleet" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Book", href: "/book" },
@@ -39,8 +39,7 @@ export function Footer() {
               <span className="wordmark">{business.name}</span>
             </div>
             <p className={styles.blurb}>
-              Independent auto repair and detailing in {address.city}, for cars, trucks, semis and RVs.
-              Clear quote before we start.
+              Your one-stop auto shop in {address.city}. Open Saturdays. Clear quote before we start.
             </p>
           </div>
 
@@ -59,13 +58,18 @@ export function Footer() {
                 {email}
               </a>
               {business.hoursConfirmed && business.hours.length > 0 ? (
-                business.hours.map((h) => (
-                  <span key={h.days}>
-                    {h.days} {h.open}–{h.close}
-                  </span>
-                ))
+                <span className={styles.hours}>
+                  {business.hours.map((h) => (
+                    <span
+                      key={h.days}
+                      className={cx(styles.hoursRow, h === saturday && styles.hoursSat)}
+                    >
+                      <span>{h.days}</span>
+                      <span>{formatRange(h)}</span>
+                    </span>
+                  ))}
+                </span>
               ) : (
-                // TODO(client): confirm weekly hours in business.ts; this line stands until hoursConfirmed flips.
                 <span>By appointment — call to confirm</span>
               )}
             </address>

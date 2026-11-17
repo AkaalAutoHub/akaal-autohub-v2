@@ -19,10 +19,6 @@
 .ticket {
   margin-top: 64px;
 }
-.grid {
-  row-gap: 24px;
-  align-items: start;
-}
 .directions {
   display: flex;
   flex-direction: column;
@@ -35,11 +31,4 @@
   line-height: var(--lh-body);
   color: var(--color-fg-2);
 }
-@media (min-width: 768px) {
-  .nap {
-    grid-column: 1 / 6;
-  }
-  .map {
-    grid-column: 6 / 13;
-  }
-}
+

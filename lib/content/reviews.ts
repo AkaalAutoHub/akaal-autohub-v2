@@ -12,14 +12,23 @@
 export type Review = {
   id: string;
   name: string;
-  /** What they came in for, in the shop's own words. */
-  service: string;
+  /** What they came in for, in the shop's own words (unknown for some Google reviews). */
+  service?: string;
   quote: string;
   rating: 1 | 2 | 3 | 4 | 5;
   source: "website" | "google";
 };
 
 export const reviews: ReadonlyArray<Review> = [
+  {
+    // Google review, 5 stars (Maps listing "AKAAL AUTOHUB"). A short excerpt:
+    // add longer Google reviews only from text the owner supplies.
+    id: "rajneesh-kumar",
+    name: "Rajneesh Kumar",
+    quote: "It’s hard to find a trustworthy mechanic, but this shop exceeded my expectations.",
+    rating: 5,
+    source: "google",
+  },
   {
     id: "emily-bishop",
     name: "Emily Bishop",

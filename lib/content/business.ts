@@ -6,7 +6,7 @@
  */
 
 export const business = {
-  name: "Akaal Auto Hub",
+  name: "Akaal AutoHub", // One word, per the owner (and the Google listing).
   legalName: "Akaal Autohub",
   domain: "akaalautohub.ca",
   url: "https://akaalautohub.ca",
@@ -29,21 +29,29 @@ export const business = {
     mapsQuery: "Unit 10, 331 60th St E, Saskatoon, SK S7K 8C8",
   },
 
-  // TODO(client): confirm lat/lng for LocalBusiness JSON-LD `geo`. Omitted from
-  // structured data while null.
-  geo: null as null | { lat: number; lng: number },
+  /** From the shop's Google Business Profile pin. */
+  geo: { lat: 52.1870393, lng: -106.6636332 } as null | { lat: number; lng: number },
 
   /**
-   * Opening hours are NOT published anywhere on the current site.
-   * TODO(client): replace `hours` with the confirmed weekly schedule and flip
-   * `hoursConfirmed` to true. Until then the site says "by appointment — call to
-   * book", which is what their Terms of Service actually state.
+   * Weekly hours from the shop's Google Business Profile (checked 2026-11-16).
+   * The owner asked for them in the footer and for Saturdays to be emphasized.
+   * `open`/`close` are 24-hour "HH:MM" (schema.org format); null means closed.
    */
-  hoursConfirmed: false,
-  hours: [] as ReadonlyArray<{
-    days: string; // e.g. "Mon–Fri"
-    open: string; // "08:00"
-    close: string; // "18:00"
+  hoursConfirmed: true,
+  hours: [
+    {
+      days: "Mon–Fri",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      open: "09:30",
+      close: "18:30",
+    },
+    { days: "Saturday", dayOfWeek: ["Saturday"], open: "10:00", close: "16:30" },
+    { days: "Sunday", dayOfWeek: ["Sunday"], open: null, close: null },
+  ] as ReadonlyArray<{
+    days: string;
+    dayOfWeek: ReadonlyArray<string>;
+    open: string | null;
+    close: string | null;
   }>,
 
   /** From the shop's own Terms of Service — verified, reusable copy. */
@@ -51,13 +59,19 @@ export const business = {
     byAppointment: true,
     afterHoursDropOff: "may be available — ask when booking",
     diagnosticFee: 110,
+    /** Hourly labour rate, per the owner ("what's the shop rate — $110"). */
+    shopRate: 110,
     diagnosticFeeWaivedOnRepair: true,
     depositThreshold: 1000,
-    typicalTurnaround: "2–4 hours",
+    /** Owner's wording. Replaces the old "most jobs in 2–4 hours" claim, which the owner struck. */
+    turnaround: "Quick turnarounds, even same-day repairs",
     quoteIsEstimateUntilInspected: true,
     noWorkBeyondQuoteWithoutAuthorization: true,
     finalPriceBeforeWork: true,
   },
+
+  /** Google rating snapshot (2026-11-16: 5.0 from 107 reviews). Say "100+" so it doesn't go stale. */
+  googleRating: { stars: "5.0", count: "100+" },
 
   // TODO(client): verify these are the business accounts, then flip
   // `socialConfirmed` to true. Omitted from JSON-LD `sameAs` until then.
@@ -65,9 +79,8 @@ export const business = {
   social: {
     facebook: "https://www.facebook.com/61584107726823/",
     instagram: null as null | string,
-    // TODO(client): Google Business Profile URL. The Reviews "All reviews on Google"
-    // link renders once this is set.
-    google: null as null | string,
+    /** Google Business Profile (Maps listing "AKAAL AUTOHUB"). */
+    google: "https://maps.google.com/?cid=8854082902096425867" as null | string,
   },
 
   /** Sibling brand — same owner. Cross-linked from the detailing page. */

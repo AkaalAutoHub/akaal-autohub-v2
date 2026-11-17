@@ -78,9 +78,9 @@ describe("service", () => {
     expect(parse({ service: "oil-change" }).success).toBe(false);
   });
 
-  it("offers every service category plus fleet and not-sure", () => {
+  it("offers every service category plus not-sure", () => {
     const values = SERVICE_OPTIONS.map((o) => o.value);
-    expect(values).toEqual([...services.map((s) => s.slug), "fleet", "not-sure"]);
+    expect(values).toEqual([...services.map((s) => s.slug), "not-sure"]);
     expect(values.every(isServiceOption)).toBe(true);
     expect(isServiceOption("oil-change")).toBe(false);
     expect(isServiceOption(null)).toBe(false);

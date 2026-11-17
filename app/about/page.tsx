@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TicketStrip } from "@/components/ui/TicketStrip";
 import { cx } from "@/lib/cx";
 import { business } from "@/lib/content/business";
+import { photos } from "@/lib/content/photos";
 import styles from "./page.module.css";
 
 const { address, policies } = business;
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
   title: "About",
   description:
     `${business.name} is an independent auto repair shop at ${address.line}. ` +
-    "By appointment. Diagnostic first, then a written estimate you approve before any work. " +
-    `Typical turnaround ${policies.typicalTurnaround}.`,
+    "Open Saturdays. Diagnostic first, then a written estimate you approve before any work. " +
+    `${policies.turnaround}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -39,21 +40,22 @@ export default function AboutPage() {
               </h1>
               {/* TODO(client): replace with the shop's own words once signed off. Until then, verified facts only. */}
               <p className={cx("body-lg reveal reveal-6", styles.lead)}>
-                {business.name} is an independent repair and detailing shop at {address.unit},{" "}
-                {address.street} in {address.city}. We work on cars, pickups and work trucks, and
-                detail everything up to semis and RVs. Every job starts with a clear, written quote.
+                {business.name} is an independent one-stop shop at {address.unit}, {address.street}{" "}
+                in {address.city}: engine work, transmission swaps, brakes, tires, lift kits and
+                detailing. Every job starts with a clear, written quote, and we&apos;re open Saturdays.
               </p>
             </div>
             <div className={cx("reveal-plate", styles.plate)}>
-              {/* TODO(client): photo — shot #1 */}
+              {/* Stock photo until the shop's own arrives; captioned by city, not bay. */}
               <Plate
-                variant="spec"
                 aspect="4/5"
                 aspectPhone="3/2"
                 stamp={address.postal}
-                caption={`Bay 1 — ${address.street}`}
+                caption={`${address.city}, ${address.region}`}
                 priority
                 sizes="(max-width: 767px) 100vw, (max-width: 1023px) 62vw, 377px"
+                src={photos.workshop.src}
+                alt={photos.workshop.alt}
               />
             </div>
           </div>

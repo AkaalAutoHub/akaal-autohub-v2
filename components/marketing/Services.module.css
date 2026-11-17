@@ -61,18 +61,34 @@
     transform: none;
   }
 }
+/* A lone tile on the last row spans the full width instead of leaving a gap. */
 @media (min-width: 768px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid > li:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 1024px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .grid > li:last-child:nth-child(2n + 1) {
+    grid-column: auto;
+  }
+  .grid > li:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 1280px) {
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid > li:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+  .grid > li:last-child:nth-child(4n + 1) {
+    grid-column: 1 / -1;
   }
 }

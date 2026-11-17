@@ -80,12 +80,6 @@
   margin-top: 3px;
   color: var(--color-accent);
 }
-.also {
-  margin: 16px 0 0;
-  font-size: 15px;
-  color: var(--color-fg-2);
-}
-
 .relatedSection {
   padding-top: 0;
 }
