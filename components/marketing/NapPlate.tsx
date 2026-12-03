@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { cx } from "@/lib/cx";
 import { business } from "@/lib/content/business";
-import { formatRange, saturday } from "@/lib/hours";
+import { formatRange } from "@/lib/hours";
 import styles from "./NapPlate.module.css";
 
 /** Google listing (directions live there), else a plain Maps search for the address. */
@@ -60,7 +60,7 @@ export function NapPlate({ className, wide = false }: { className?: string; wide
           {showHours ? (
             <ul className={styles.hours}>
               {hours.map((h) => (
-                <li key={h.days} className={cx(styles.hoursRow, h === saturday && styles.hoursSat)}>
+                <li key={h.days} className={styles.hoursRow}>
                   <span>{h.days}</span>
                   <span>{formatRange(h)}</span>
                 </li>

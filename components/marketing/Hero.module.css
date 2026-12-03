@@ -22,8 +22,8 @@
 }
 .img {
   object-fit: cover;
-  /* Keep the sparks in frame when a phone crops the landscape photo. */
-  object-position: 62% 50%;
+  /* Keep the oil pour in frame when a phone crops the landscape photo. */
+  object-position: 50% 50%;
 }
 /* Left-to-right shade for the copy, plus a ramp into the strip at the bottom.
    Phones get an even wash because the copy spans the whole width. */

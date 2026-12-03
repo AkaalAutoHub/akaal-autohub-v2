@@ -8,4 +8,4 @@ export const siteTitle = `${business.name} — Auto Repair & Detailing in ${busi
 
 export const siteDescription =
   `One-stop auto shop in ${business.address.city}: engine work, transmission swaps, brakes, tires, lift kits and detailing. ` +
-  `Open Saturdays. Diagnostic fee waived if we fix it in the same visit.`;
+  `Diagnostic fee waived if we fix it in the same visit.`;

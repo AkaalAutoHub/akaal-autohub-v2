@@ -126,6 +126,3 @@
   column-gap: 12px;
   font-variant-numeric: tabular-nums;
 }
-.footer .hoursSat {
-  color: var(--color-accent);
-}

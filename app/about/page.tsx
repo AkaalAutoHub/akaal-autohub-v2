@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     `${business.name} is an independent auto repair shop at ${address.line}. ` +
-    "Open Saturdays. Diagnostic first, then a written estimate you approve before any work. " +
+    "Diagnostic first, then a written estimate you approve before any work. " +
     `${policies.turnaround}.`,
   alternates: { canonical: "/about" },
 };
@@ -42,7 +42,7 @@ export default function AboutPage() {
               <p className={cx("body-lg reveal reveal-6", styles.lead)}>
                 {business.name} is an independent one-stop shop at {address.unit}, {address.street}{" "}
                 in {address.city}: engine work, transmission swaps, brakes, tires, lift kits and
-                detailing. Every job starts with a clear, written quote, and we&apos;re open Saturdays.
+                detailing. Every job starts with a clear, written quote.
               </p>
             </div>
             <div className={cx("reveal-plate", styles.plate)}>

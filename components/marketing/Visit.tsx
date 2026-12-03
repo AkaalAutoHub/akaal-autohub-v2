@@ -18,7 +18,7 @@ export function Visit() {
         <div className={styles.scrim} />
       </div>
       <div className="container-x">
-        <SectionRule label="Visit us" cite="Open Saturdays" />
+        <SectionRule label="Visit us" cite="Mon–Sat" />
         <h2 id="visit-title" className={cx("h2", styles.title)}>
           Come see us.
         </h2>

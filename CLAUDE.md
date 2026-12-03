@@ -18,8 +18,8 @@ and quality bar, its own visual identity.
 Brand: **Akaal AutoHub** — "AutoHub" is one word (owner, 2026-11-16; a test blocks
 "Auto Hub"). The legal name stays `business.legalName`.
 
-Positioning: a plain-spoken **one-stop auto shop** in Saskatoon that is **open
-Saturdays** (emphasize it), written in the style and section order of the Saskatoon
+Positioning: a plain-spoken **one-stop auto shop** in Saskatoon, open Saturdays
+(mention it twice on the home page, no more: the hero badge and the hours band), written in the style and section order of the Saskatoon
 shops in `docs/research/saskatoon-competitors.md`: hero → why us → services → how it
 works → Saturday hours band → reviews → visit → FAQ → call/book. The quoting policy
 (diagnostic fee waived if we fix it in the same visit · written quote · nothing beyond
@@ -134,7 +134,7 @@ the design must look finished with zero photos and get better when they arrive.
   site's claims (1000+ customers, 24/7, mobile app, carbon-neutral, 99%) are
   **cut** until the client signs off in writing — do not reintroduce them.
 - Hours come from the Google Business Profile (Mon–Fri 9:30–6:30, Sat 10–4:30,
-  Sun closed, checked 2026-11-16). Saturday is highlighted wherever hours render.
+  Sun closed, checked 2026-11-16). Only the hours band highlights Saturday.
 - Reviews: only `lib/content/reviews.ts`. The "One Auto Body" review stays out.
 - Legal: already ported from the old site into `lib/content/legal.ts` (source of
   truth now); keep the GHL/AppointWise disclosure and SMS consent language.

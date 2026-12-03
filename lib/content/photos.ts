@@ -9,8 +9,16 @@ export type Photo = { src: string; alt: string };
 
 export const photos = {
   /**
-   * Home hero background and Exhaust. Recoloured from the yellow original: the
-   * sparks are red and everything else black and white, to match the theme.
+   * Home hero background (client's pick, 2026-12-03, Pexels). Made black and white
+   * and darkened, so the headline reads over the bright hood.
+   */
+  oil: {
+    src: "/photos/oil",
+    alt: "A mechanic in gloves pouring fresh oil into a car engine",
+  },
+  /**
+   * Exhaust page. Recoloured from the yellow original: the sparks are red and
+   * everything else black and white, to match the theme.
    */
   sparks: {
     src: "/photos/sparks-red",

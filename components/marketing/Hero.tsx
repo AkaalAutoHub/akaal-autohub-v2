@@ -22,7 +22,7 @@ export function Hero() {
     <section className={cx("hero on-band", styles.hero)}>
       <div className={styles.media} aria-hidden="true">
         <Image
-          src={photos.sparks.src}
+          src={photos.oil.src}
           alt=""
           fill
           preload

@@ -82,12 +82,11 @@ export const policy: ReadonlyArray<PolicyClause> = [
 export const policyFootnote =
   "Quotes over $1,000 may require a deposit. Payment is due on completion unless arranged in advance.";
 
-/** Quick facts under each hero, in the owner's words (2026-11-16). */
+/** Quick facts under each hero, in the owner's words (2026-11-16). The address is in the hero eyebrow, so not here. */
 export const ticketStrip = [
   "Diagnostic fee waived if we fix it in the same visit",
-  "Open Saturdays",
+  "Written quotes",
   "Quick turnarounds, even same-day repairs",
-  "Unit 10, 331 60th St E",
 ] as const;
 
 export const ticketStripPhone = [0, 1, 2] as const;

@@ -4,7 +4,7 @@ import { Mark } from "@/components/ui/Mark";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cx } from "@/lib/cx";
 import { business } from "@/lib/content/business";
-import { formatRange, saturday } from "@/lib/hours";
+import { formatRange } from "@/lib/hours";
 import styles from "./Footer.module.css";
 
 const pages = [
@@ -39,7 +39,7 @@ export function Footer() {
               <span className="wordmark">{business.name}</span>
             </div>
             <p className={styles.blurb}>
-              Your one-stop auto shop in {address.city}. Open Saturdays. Clear quote before we start.
+              Your one-stop auto shop in {address.city}. Clear quote before we start.
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export function Footer() {
                   {business.hours.map((h) => (
                     <span
                       key={h.days}
-                      className={cx(styles.hoursRow, h === saturday && styles.hoursSat)}
+                      className={styles.hoursRow}
                     >
                       <span>{h.days}</span>
                       <span>{formatRange(h)}</span>

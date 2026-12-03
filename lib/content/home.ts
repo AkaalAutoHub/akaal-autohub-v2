@@ -3,6 +3,8 @@
  * how it works, and the FAQ. Facts trace to the shop's own Terms of Service,
  * its Google Business Profile (hours) or the owner's written notes (2026-11-16:
  * one-stop shop, quick/same-day turnarounds, open Saturdays, $110 shop rate).
+ * Saturday opening is mentioned twice on the home page, no more (client,
+ * 2026-12-03): the hero badge and the hours band.
  */
 import { formatRange, saturdayHours } from "../hours";
 import { business } from "./business";
@@ -21,7 +23,7 @@ export const hero = {
   book: "Book an appointment",
 } as const;
 
-export type WhyPoint = { icon: "quote" | "wrench" | "clock" | "calendar"; title: string; body: string };
+export type WhyPoint = { icon: "quote" | "wrench" | "clock" | "sparkle"; title: string; body: string };
 
 export const whyUs: { title: string; lead: string; points: ReadonlyArray<WhyPoint> } = {
   title: "Why Saskatoon drivers choose Akaal",
@@ -43,11 +45,9 @@ export const whyUs: { title: string; lead: string; points: ReadonlyArray<WhyPoin
       body: "Even same-day repairs. If parts change the timing, we tell you before you agree.",
     },
     {
-      icon: "calendar",
-      title: "Open Saturdays",
-      body: saturdayHours
-        ? `We're open Saturdays, ${saturdayHours}, so you don't have to miss work to get your vehicle fixed.`
-        : "We're open Saturdays, so you don't have to miss work to get your vehicle fixed.",
+      icon: "sparkle",
+      title: "Repair and detailing together",
+      body: "Get the repair done and the vehicle cleaned up in the same visit, inside and out.",
     },
   ],
 };
@@ -87,10 +87,8 @@ export const homeFaqs: ReadonlyArray<Faq> = [
     a: `$${policies.diagnosticFee}, and the diagnostic fee is waived if we fix it in the same visit.`,
   },
   {
-    q: "Are you open on Saturdays?",
-    a: saturdayHours
-      ? `Yes. We're open Saturdays ${saturdayHours}. Our full hours: ${weekHours}.`
-      : "Yes, we're open Saturdays. Call us to confirm today's hours.",
+    q: "What are your hours?",
+    a: `${weekHours}.`,
   },
   {
     q: "Will you do work I haven't approved?",

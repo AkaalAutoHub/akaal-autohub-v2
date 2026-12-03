@@ -60,10 +60,6 @@
   column-gap: 16px;
   font-variant-numeric: tabular-nums;
 }
-.hoursSat {
-  color: var(--color-accent);
-  font-weight: 500;
-}
 .address {
   display: flex;
   flex-direction: column;
