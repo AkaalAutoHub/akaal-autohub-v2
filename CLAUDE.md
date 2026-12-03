@@ -19,7 +19,7 @@ Brand: **Akaal AutoHub** — "AutoHub" is one word (owner, 2026-11-16; a test bl
 "Auto Hub"). The legal name stays `business.legalName`.
 
 Positioning: a plain-spoken **one-stop auto shop** in Saskatoon, open Saturdays
-(mention it twice on the home page, no more: the hero badge and the hours band), written in the style and section order of the Saskatoon
+(mentioned once on the home page, in the hours band; not in the hero), written in the style and section order of the Saskatoon
 shops in `docs/research/saskatoon-competitors.md`: hero → why us → services → how it
 works → Saturday hours band → reviews → visit → FAQ → call/book. The quoting policy
 (diagnostic fee waived if we fix it in the same visit · written quote · nothing beyond

@@ -1,4 +1,4 @@
-import { CalendarCheck, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -48,10 +48,6 @@ export function Hero() {
             ))}
           </h1>
           <p className={cx("body-lg reveal reveal-6", styles.lead)}>{hero.lead}</p>
-          <p className={cx("reveal reveal-6", styles.saturday)}>
-            <CalendarCheck size={18} strokeWidth={1.5} aria-hidden="true" />
-            {hero.saturday}
-          </p>
           <div className={cx("reveal reveal-7", styles.actions)}>
             <a
               className={cx("btn btn--primary btn--lg btn--tel", styles.action)}

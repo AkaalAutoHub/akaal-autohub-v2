@@ -3,10 +3,10 @@
  * how it works, and the FAQ. Facts trace to the shop's own Terms of Service,
  * its Google Business Profile (hours) or the owner's written notes (2026-11-16:
  * one-stop shop, quick/same-day turnarounds, open Saturdays, $110 shop rate).
- * Saturday opening is mentioned twice on the home page, no more (client,
- * 2026-12-03): the hero badge and the hours band.
+ * Saturday opening is mentioned once on the home page, in the hours band
+ * (client, 2026-12-03), not in the hero or anywhere else.
  */
-import { formatRange, saturdayHours } from "../hours";
+import { formatRange } from "../hours";
 import { business } from "./business";
 import type { Faq } from "./services";
 
@@ -18,8 +18,6 @@ export const hero = {
   headline: ["Your one-stop", "auto shop in", "Saskatoon."],
   lead:
     "Engine work, transmission swaps, brakes, tires, lift kits and detailing, all under one roof. You get a clear quote before we start.",
-  /** The owner's top ask: make Saturday opening impossible to miss. */
-  saturday: saturdayHours ? `Open Saturdays · ${saturdayHours}` : "Open Saturdays",
   book: "Book an appointment",
 } as const;
 
