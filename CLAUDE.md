@@ -32,8 +32,10 @@ No unverified claims. All copy lives in `lib/content/` (`home.ts`, `services.ts`
 
 Next.js 16 App Router · React 19 · TypeScript · Tailwind v4 (`@theme` tokens in
 `app/globals.css`) · framer-motion · lucide-react (1.5px stroke) · React Hook Form +
-Zod · `next/font/google`. Hosting: Cloudflare Workers via OpenNext (`wrangler.jsonc`; no filesystem at runtime). Booking: form → GoHighLevel inbound
-webhook. **No Supabase, no admin, no auth, no DB in this build.**
+Zod · `next/font/google`. Hosting: Cloudflare Workers via OpenNext (`wrangler.jsonc`; no filesystem at runtime). Booking: form → **Maple Auto Studio's
+backend** (client, 2026-12-02): saved to Maple's Supabase `bookings` table with `brand = 'akaal'`,
+so the owner manages both shops in Maple's admin and phone app; Resend email to the shop;
+optional GoHighLevel forward. No admin, auth or database of our own. See `lib/supabase.ts`.
 
 ## Structure
 
@@ -44,7 +46,7 @@ app/                      routes (RSC by default)
   page.tsx                home
   services/               index + [slug] (SSG via generateStaticParams)
   about/  contact/  book/  privacy/  terms/   (/fleet redirects to /services)
-  api/book/route.ts       validate → forward to GHL (env GHL_WEBHOOK_URL)
+  api/book/route.ts       validate → rate limit → save to Maple's DB → email shop (+ GHL); ok if any one succeeds
   sitemap.ts  robots.ts  opengraph-image.png (static; regenerate from git history if copy changes)
 components/
   ui/                     primitives (Button, Eyebrow, SectionHeading, PhotoSlot…)
@@ -67,6 +69,18 @@ public/                   logo, fonts if self-hosted, static assets
   "within the hour" promise (unconfirmed), time windows built from `business.hours`.
 - Never read the clock at module scope in `lib/booking.ts`: Workers report 1970 until a
   request runs, and UTC is a day ahead of the shop after 6 pm. Use `shopToday()`.
+
+## Booking backend (Maple's)
+
+- The table, its brand column and the shared `register_rate_hit` function live in Maple's
+  repo (autoshop-app, `apps/web/supabase/migrations`). `lib/bookings.ts` mirrors that table;
+  change both together. Maple's `lib/brands.ts` holds Akaal's service names and contact
+  details for its admin and customer emails: keep it in step with `lib/content/`.
+- Confirm/decline emails to Akaal customers are sent by Maple's admin, under Akaal's name.
+- The service-role key is server-only (`lib/supabase.ts`). Phones are saved as
+  "(306) 555-0123", like Maple's own rows.
+- On a unique clash, look the booking up by `idempotency_key`; Postgres names only the
+  first constraint a retry breaks (it's `reference`).
 
 ## Photos & home hero
 
@@ -134,7 +148,7 @@ the design must look finished with zero photos and get better when they arrive.
 
 ```bash
 npm run dev      # http://localhost:3000
-npm test         # Vitest: booking schema, /api/book, content guard rails
+npm test         # Vitest: booking schema, /api/book, booking email, content guard rails
 npm run build    # must pass before any "done" claim
 npm run lint
 ```

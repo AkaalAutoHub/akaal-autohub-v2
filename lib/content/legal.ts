@@ -22,7 +22,8 @@
  * - 2026-11-16: Privacy gains "Cookies & Analytics" because the site now loads
  *   Google Tag Manager. Terms §3 drops "typically 2–4 hours" (the owner struck that
  *   claim) for the owner's "quick turnarounds, even same-day repairs".
- *   TODO(client): owner to review both edits.
+ * - 2026-12-02: Privacy names Supabase and Resend, because booking requests are now
+ *   stored and emailed. The owner approved the content on 2026-12-02.
  */
 
 import { business } from "./business";
@@ -73,7 +74,7 @@ export const privacy: LegalDocument = {
   slug: "privacy",
   title: "Privacy Policy",
   description: `How ${co} collects, uses and protects your personal information, including SMS consent, under PIPEDA and CASL.`,
-  updated: "2026-11-16",
+  updated: "2026-12-02",
   intro: [
     {
       type: "paragraph",
@@ -141,7 +142,8 @@ export const privacy: LegalDocument = {
     {
       id: "third-party-providers",
       heading: "Third-Party Service Providers",
-      // Verbatim from the source — the GoHighLevel / AppointWise disclosure.
+      // The GoHighLevel / AppointWise disclosure is verbatim from the source; the
+      // database and email providers were added 2026-12-02 with online booking.
       blocks: [
         {
           type: "paragraph",
@@ -152,6 +154,8 @@ export const privacy: LegalDocument = {
           items: [
             "**GoHighLevel (GHL)** — our customer relationship management and messaging platform, used to send and receive texts, emails, and manage appointment scheduling.",
             "**AppointWise** — an AI-assisted booking tool that may respond to initial customer inquiries and help schedule appointments.",
+            "**Supabase** — our database provider, used to store the booking requests you send through our website.",
+            "**Resend** — our email provider, used to send booking emails to our team and to you.",
             "Payment processors, used solely to process transactions securely.",
           ],
         },
