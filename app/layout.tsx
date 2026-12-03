@@ -39,13 +39,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// MASTER §3.1 --color-surface (dark) and §3.2 --color-surface (light).
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1b1916" },
-    { media: "(prefers-color-scheme: light)", color: "#f3eee6" },
-  ],
-};
+// --color-surface (dark), the default theme for every visitor.
+export const viewport: Viewport = { themeColor: "#0c0c0d" };
 
 /**
  * Google Tag Manager, exactly as Google's "Install manually" snippet: the async
@@ -55,9 +50,10 @@ const gtmInit = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer
 
 /**
  * Runs before paint: stamps html.js (the gate for the <Reveal> hidden state,
- * MASTER §7.2) and applies the stored or preferred theme so there is no flash.
+ * MASTER §7.2) and applies a stored light choice so there is no flash. The site
+ * is red and black by default; the visitor's system preference is not consulted.
  */
-const themeInit = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('akaal-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)){d.classList.add('light')}}catch(e){}})();`;
+const themeInit = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('akaal-theme');if(t==='light'){d.classList.add('light')}}catch(e){}})();`;
 
 // Forces the strike's final state if framer's inline styles are ever present without JS (MASTER §7.3).
 const noScriptCss =

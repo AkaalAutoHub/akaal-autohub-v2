@@ -57,6 +57,17 @@ design-system/MASTER.md   design source of truth
 public/                   logo, fonts if self-hosted, static assets
 ```
 
+## Theme & booking page (client, 2026-11-29)
+
+- **Red and black**, replacing the amber palette; tokens in `app/globals.css` override
+  the colours in MASTER. Black is the default for everyone; light is opt-in from the
+  footer toggle. Small red text: `--color-accent`. Display-size red: `--color-accent-line`.
+- `/book` mirrors Maple's booking page (layout, four numbered sections, field set).
+  Kept different on purpose: SMS consent box (CASL/GHL), Canadian-only phone, no
+  "within the hour" promise (unconfirmed), time windows built from `business.hours`.
+- Never read the clock at module scope in `lib/booking.ts`: Workers report 1970 until a
+  request runs, and UTC is a day ahead of the shop after 6 pm. Use `shopToday()`.
+
 ## Photos & home hero
 
 - Home hero follows the Maple site: full-bleed photo with the copy bottom-left
@@ -68,7 +79,8 @@ public/                   logo, fonts if self-hosted, static assets
 - Workers can't resize images, so each photo is pre-exported to
   `public/photos/<name>-{640,960,1280,1920,2560}.webp` and `lib/image-loader.ts`
   (next.config `images.loaderFile`) picks the size. `src` is the extension-less
-  base path, e.g. `/photos/sparks`. New photos need the same five exports.
+  base path, e.g. `/photos/tire`. New photos need the same five exports.
+  `sparks-red` is the hero photo recoloured (red sparks, rest black and white).
 
 ## Code conventions
 
@@ -98,7 +110,7 @@ than $110 (diagnostic fee and hourly shop rate) and the $1,000 deposit threshold
 (enforced by the tests).
 
 **Required:** a dominant element per section, supporting elements, breathing room ·
-typographic contrast (confident display, quiet body) · warm graphite surfaces,
+typographic contrast (confident display, quiet body) · neutral near-black surfaces,
 never pure `#000` on `#fff` · atmosphere (grain / hairlines) over flat fills ·
 the design must look finished with zero photos and get better when they arrive.
 

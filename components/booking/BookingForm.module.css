@@ -1,47 +1,40 @@
+/* Layout values follow Maple's booking form (48 between sections, 20 inside, 16 between columns). */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 48px;
 }
-.row {
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+.two,
+.three {
   display: grid;
-  gap: 24px;
+  gap: 16px;
 }
-@media (min-width: 768px) {
-  .row {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 640px) {
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Server-side failure. Danger is the form-only token (MASTER §12); the box stays on elevated, never a fill. */
-.alert {
+.consent {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 16px 18px;
-  background: var(--color-elevated);
-  border: 1px solid var(--color-danger);
-  border-radius: var(--radius-control);
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--color-fg-1);
-}
-.alertLabel {
-  color: var(--color-danger);
-}
-.alert a {
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent-deep);
-  text-underline-offset: 4px;
-}
-.alert a:hover,
-.alert a:focus-visible {
-  color: var(--color-accent);
-}
-
-.consent {
-  padding-top: 24px;
-  border-top: 1px solid var(--color-rule);
+  gap: 8px;
 }
 /* Sits under the checkbox text: 20px box + 12px gap. */
 .consentNote {
@@ -50,7 +43,7 @@
 .consentNote a {
   color: var(--color-fg-1);
   text-decoration: underline;
-  text-decoration-color: var(--color-accent-deep);
+  text-decoration-color: var(--color-accent-line);
   text-underline-offset: 4px;
 }
 .consentNote a:hover,
@@ -58,38 +51,135 @@
   color: var(--color-accent);
 }
 
-.submit {
-  margin-top: 8px;
-}
-.alt a {
+/* Server-side failure. Danger is the form-only token (MASTER §12). */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-danger) 8%, transparent);
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--color-fg-1);
-  font-variant-numeric: tabular-nums;
 }
-.alt a:hover,
-.alt a:focus-visible {
-  color: var(--color-accent);
+.alert svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-danger);
+}
+.alert a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Success panel (MASTER §10.7): the spec plate's anatomy with the request echoed. */
-.successTitle {
-  margin-top: 4px;
-}
-.successBody {
-  max-width: 44ch;
-  font-size: 16px;
-  line-height: var(--lh-body);
-  color: var(--color-fg-2);
-}
-.successRows {
+.foot {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
-.successFoot a {
-  color: var(--color-fg-1);
-  font-variant-numeric: tabular-nums;
+.footNote {
+  max-width: 340px;
+  text-transform: uppercase;
 }
-.successFoot a:hover,
-.successFoot a:focus-visible {
+.submit {
+  justify-content: center;
+}
+.submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (min-width: 640px) {
+  .foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Success panel, Maple's BookingSuccess. */
+.success {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 640px;
+}
+.successIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
   color: var(--color-accent);
+}
+.successCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.successTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  color: var(--color-fg-1);
+}
+/* Display size, so the truer red's 3:1 is enough. */
+.successAccent {
+  color: var(--color-accent-line);
+}
+.successTitle:focus {
+  outline: 0;
+}
+.successBody {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-fg-2);
+}
+.successBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-deep);
+}
+.successRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.successRow dt {
+  text-transform: uppercase;
+}
+.successRow dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-fg-1);
+}
+.reference {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--color-fg-2);
+}
+.back:hover {
+  color: var(--color-fg-1);
 }

@@ -1,18 +1,21 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { AlertCircle, ChevronDown } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 /**
  * Form controls (MASTER §9.11). Each one owns its label, hint and error so the
  * wiring (for/id, aria-describedby, aria-invalid, role="alert") cannot be
- * forgotten at a call site. Styles are the global .field* classes. In React 19
+ * forgotten at a call site. Styles are the global .field* classes, matched to
+ * Maple's booking form. In React 19
  * `ref` is a plain prop, so RHF's `register()` spreads straight onto these.
  */
 
 type FieldChrome = {
   label: string;
+  /** Adds a quiet "(optional)" after the label. */
+  optional?: boolean;
   hint?: string;
   error?: string;
   className?: string;
@@ -31,9 +34,20 @@ function useFieldIds(id: string | undefined, hint?: string, error?: string) {
   };
 }
 
+function FieldError({ id, message }: { id?: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="field__error" role="alert">
+      <AlertCircle size={12} strokeWidth={1.5} aria-hidden="true" />
+      {message}
+    </p>
+  );
+}
+
 function Chrome({
   controlId,
   label,
+  optional,
   hint,
   hintId,
   error,
@@ -43,8 +57,9 @@ function Chrome({
 }: FieldChrome & { controlId: string; hintId?: string; errorId?: string; children: ReactNode }) {
   return (
     <div className={cx("field", className)}>
-      <label className="field__label value" htmlFor={controlId}>
+      <label className="field__label" htmlFor={controlId}>
         {label}
+        {optional ? <span className="field__optional"> (optional)</span> : null}
       </label>
       {children}
       {hint ? (
@@ -52,23 +67,20 @@ function Chrome({
           {hint}
         </p>
       ) : null}
-      {error ? (
-        <p id={errorId} className="field__error" role="alert">
-          {error}
-        </p>
-      ) : null}
+      <FieldError id={errorId} message={error} />
     </div>
   );
 }
 
 type InputProps = FieldChrome & Omit<ComponentProps<"input">, "className" | "id"> & { id?: string };
 
-export function FormField({ label, hint, error, className, id, ...input }: InputProps) {
+export function FormField({ label, optional, hint, error, className, id, ...input }: InputProps) {
   const ids = useFieldIds(id, hint, error);
   return (
     <Chrome
       controlId={ids.controlId}
       label={label}
+      optional={optional}
       hint={hint}
       hintId={ids.hintId}
       error={error}
@@ -89,12 +101,13 @@ export function FormField({ label, hint, error, className, id, ...input }: Input
 type TextareaProps = FieldChrome &
   Omit<ComponentProps<"textarea">, "className" | "id"> & { id?: string };
 
-export function FormTextarea({ label, hint, error, className, id, ...textarea }: TextareaProps) {
+export function FormTextarea({ label, optional, hint, error, className, id, ...textarea }: TextareaProps) {
   const ids = useFieldIds(id, hint, error);
   return (
     <Chrome
       controlId={ids.controlId}
       label={label}
+      optional={optional}
       hint={hint}
       hintId={ids.hintId}
       error={error}
@@ -116,18 +129,16 @@ type SelectProps = FieldChrome &
   Omit<ComponentProps<"select">, "className" | "id"> & {
     id?: string;
     options: ReadonlyArray<{ value: string; label: string }>;
-    /** Disabled first option shown while nothing is chosen. */
-    placeholder?: string;
   };
 
 export function FormSelect({
   label,
+  optional,
   hint,
   error,
   className,
   id,
   options,
-  placeholder = "Choose one",
   ...select
 }: SelectProps) {
   const ids = useFieldIds(id, hint, error);
@@ -135,6 +146,7 @@ export function FormSelect({
     <Chrome
       controlId={ids.controlId}
       label={label}
+      optional={optional}
       hint={hint}
       hintId={ids.hintId}
       error={error}
@@ -149,9 +161,6 @@ export function FormSelect({
           aria-describedby={ids.describedBy}
           {...select}
         >
-          <option value="" disabled>
-            {placeholder}
-          </option>
           {options.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -164,7 +173,7 @@ export function FormSelect({
   );
 }
 
-type CheckboxProps = Omit<FieldChrome, "label" | "hint"> &
+type CheckboxProps = Omit<FieldChrome, "label" | "optional" | "hint"> &
   Omit<ComponentProps<"input">, "className" | "id" | "type"> & {
     id?: string;
     /** The consent sentence; rendered as the label so the whole line is the 44px target. */
@@ -185,11 +194,7 @@ export function FormCheckbox({ label, error, className, id, ...input }: Checkbox
         />
         <span>{label}</span>
       </label>
-      {error ? (
-        <p id={ids.errorId} className="field__error" role="alert">
-          {error}
-        </p>
-      ) : null}
+      <FieldError id={ids.errorId} message={error} />
     </div>
   );
 }

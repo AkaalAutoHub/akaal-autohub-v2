@@ -1,5 +1,5 @@
 /* Process (MASTER §10.1). Surface-deep, no ledger texture. The ruler tells
-   time: a 1px rule, two tick layers, three amber markers whose left edges sit
+   time: a 1px rule, two tick layers, three red markers whose left edges sit
    where each step's first character starts (0%, the start of col 5, 100%). */
 .section {
   overflow-x: clip;

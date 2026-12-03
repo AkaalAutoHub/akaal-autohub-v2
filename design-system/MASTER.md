@@ -51,6 +51,14 @@ Same method, different material. They read as a pair; they cannot be confused.
 
 ## 3. Tokens
 
+> **Superseded 2026-11-29 (client):** the palette is now **red and black**. Colour
+> values in `app/globals.css` win over every colour below; wherever this document
+> says amber, tungsten or warm graphite, read red and neutral black. Dark is the
+> default for every visitor (system preference is ignored); light stays opt-in.
+> Small red text uses `--color-accent` (≥4.5:1); display-size text and lines use
+> the truer red `--color-accent-line` (≥3:1). Type, spacing, motion and layout
+> rules are unchanged. `/book` follows Maple's booking page instead of §10.7.
+
 Paste-ready. `@theme` is the dark default; `:root.light` is the opt-in override. Every Maple token exists here. `--color-cream` / `--color-cream-edge` are kept for token parity and are **unused** by any Akaal component (the island is dark, not cream).
 
 ### 3.1 Dark (default)

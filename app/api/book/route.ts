@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     return reply({ ok: false, error: "Check the highlighted fields and try again." }, 400);
   }
 
-  const { name, phone, email, vehicle, service, preferredDate, message, idempotencyKey } =
+  const { vehicleYear, vehicleMake, vehicleModel, vehicleNotes, idempotencyKey, ...booking } =
     parsed.data;
   const ref = bookingRef(idempotencyKey);
   const payload = {
@@ -45,13 +45,19 @@ export async function POST(request: Request) {
     idempotencyKey,
     source: `${business.domain}/book`,
     submittedAt: new Date().toISOString(),
-    name,
-    phone,
-    email: email ?? null,
-    vehicle,
-    service,
-    preferredDate: preferredDate ?? null,
-    message,
+    name: booking.name,
+    phone: booking.phone,
+    email: booking.email,
+    // One line for the CRM contact card, plus the parts for field mapping.
+    vehicle: `${vehicleYear} ${vehicleMake} ${vehicleModel}`,
+    vehicleYear,
+    vehicleMake,
+    vehicleModel,
+    vehicleNotes: vehicleNotes || null,
+    service: booking.service,
+    preferredDate: booking.preferredDate,
+    preferredTimeWindow: booking.preferredTimeWindow,
+    message: booking.notes,
     smsConsent: true,
   };
 

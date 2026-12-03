@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   bookingFormSchema,
   bookingRef,
@@ -6,17 +6,23 @@ import {
   formatPhone,
   isServiceOption,
   SERVICE_OPTIONS,
+  shopToday,
+  TIME_WINDOWS,
 } from "./booking";
 import { services } from "./content/services";
 
 const base = {
+  vehicleYear: 2015,
+  vehicleMake: "Honda",
+  vehicleModel: "Civic",
+  vehicleNotes: "",
+  service: "brakes",
+  preferredDate: "2099-05-04",
+  preferredTimeWindow: "flexible",
   name: "Emily Bishop",
   phone: "639-637-0009",
-  email: "",
-  vehicle: "2015 Honda Civic",
-  service: "brakes",
-  preferredDate: "",
-  message: "",
+  email: "emily@example.com",
+  notes: "",
   smsConsent: true,
   website: "",
 };
@@ -50,27 +56,60 @@ describe("phone", () => {
   });
 });
 
-describe("optional fields", () => {
-  it("treats empty email and date as not given", () => {
-    const r = parse();
-    expect(r.success && r.data.email).toBeUndefined();
-    expect(r.success && r.data.preferredDate).toBeUndefined();
+describe("vehicle", () => {
+  it("requires year, make and model", () => {
+    // An empty number input reaches the schema as NaN.
+    expect(firstError({ vehicleYear: Number.NaN })).toBe("Enter the year.");
+    expect(firstError({ vehicleMake: " " })).toBe("Enter the make.");
+    expect(firstError({ vehicleModel: "" })).toBe("Enter the model.");
   });
 
-  it("validates email and date when given", () => {
+  it("keeps the year plausible", () => {
+    expect(firstError({ vehicleYear: 1949 })).toBe("Enter a year from 1950 on.");
+    expect(firstError({ vehicleYear: new Date().getFullYear() + 3 })).toBe("Check the year.");
+    expect(parse({ vehicleYear: new Date().getFullYear() + 2 }).success).toBe(true);
+  });
+});
+
+describe("date and time", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("requires a real date that isn't in the past", () => {
+    expect(firstError({ preferredDate: "" })).toBe("Choose a date.");
+    expect(firstError({ preferredDate: "2099-13-40" })).toBe("Enter a date as YYYY-MM-DD.");
+    expect(firstError({ preferredDate: "2020-01-02" })).toBe("Choose today or a later date.");
+  });
+
+  it("goes by the date in Saskatoon, not in UTC", () => {
+    // 8 pm on Nov 29 in Saskatoon is already Nov 30 in UTC, where the Worker runs.
+    vi.useFakeTimers({ now: new Date("2026-11-30T02:00:00Z") });
+    expect(shopToday()).toBe("2026-11-29");
+    expect(parse({ preferredDate: "2026-11-29" }).success).toBe(true);
+    expect(parse({ preferredDate: "2026-11-28" }).success).toBe(false);
+  });
+
+  it("offers Maple's four windows, labelled with the shop's hours", () => {
+    expect(TIME_WINDOWS.map((t) => t.value)).toEqual(["morning", "afternoon", "evening", "flexible"]);
+    expect(TIME_WINDOWS[0].label).toBe("Morning (9:30 am – 12 pm)");
+    expect(TIME_WINDOWS[2].label).toBe("Evening (4 – 6:30 pm)");
+    expect(firstError({ preferredTimeWindow: "midnight" })).toBe("Choose a time window.");
+  });
+});
+
+describe("contact and notes", () => {
+  it("requires a valid email", () => {
+    expect(firstError({ email: "" })).toBe("Enter your email.");
     expect(firstError({ email: "not-an-email" })).toBe("Enter a valid email address.");
-    expect(firstError({ preferredDate: "2026-13-40" })).toBe("Enter a date as YYYY-MM-DD.");
-    expect(parse({ email: "cora@example.com", preferredDate: "2026-11-03" }).success).toBe(true);
   });
 
-  it("caps the message at 1,000 characters", () => {
-    expect(parse({ message: "x".repeat(1000) }).success).toBe(true);
-    expect(firstError({ message: "x".repeat(1001) })).toBe("Keep your message under 1,000 characters.");
+  it("caps the notes at 800 characters", () => {
+    expect(parse({ notes: "x".repeat(800) }).success).toBe(true);
+    expect(firstError({ notes: "x".repeat(801) })).toBe("Keep your notes under 800 characters.");
   });
 });
 
 describe("service", () => {
-  it("rejects the select's empty placeholder", () => {
+  it("rejects an empty choice", () => {
     expect(firstError({ service: "" })).toBe("Choose a service.");
   });
 

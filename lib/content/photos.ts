@@ -8,9 +8,12 @@
 export type Photo = { src: string; alt: string };
 
 export const photos = {
-  /** Home hero background. Warm sparks echo the amber accent. */
+  /**
+   * Home hero background and Exhaust. Recoloured from the yellow original: the
+   * sparks are red and everything else black and white, to match the theme.
+   */
   sparks: {
-    src: "/photos/sparks",
+    src: "/photos/sparks-red",
     alt: "Sparks fly as a mechanic cuts an exhaust pipe under a vehicle",
   },
   /** Saturday band background and the About page. */
