@@ -168,3 +168,11 @@ fails, fix the content — don't loosen the test without the user's say-so.
 - `.github/workflows/ci.yml` runs lint, tests and build on every push. It doesn't
   gate Vercel, so fix a red `main` promptly.
 - akaalautohub.com is still the old site; email (Google Workspace MX) is untouched.
+
+## Google Ads tracking (2026-12-05)
+
+GTM (`gtmId` in `lib/site.ts`) loads the Google Ads tag. For conversions the site
+pushes two dataLayer events (`lib/analytics.ts`): `phone_click` on any `tel:` tap
+(one inline listener in the layout) and `booking_submitted` after `/api/book`
+succeeds, with `booking_service` and `booking_ref`. GTM's conversion tags trigger
+on those names: rename one only together with its GTM trigger. No personal data.

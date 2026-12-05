@@ -13,7 +13,7 @@ const { address } = business;
 export const metadata: Metadata = {
   title: "Services",
   description:
-    `Auto repair, tires, oil changes, brakes, suspension, lift kits and detailing in ${address.city}, ${address.region}. ` +
+    `Auto repair, tires, oil changes, brakes, suspension, wheel alignment, lift kits and detailing in ${address.city}, ${address.region}. ` +
     "A clear quote before any work.",
   alternates: { canonical: "/services" },
 };

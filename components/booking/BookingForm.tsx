@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { FormCheckbox, FormField, FormSelect, FormTextarea, Honeypot } from "@/components/ui/FormField";
+import { trackBooking } from "@/lib/analytics";
 import {
   SERVICE_OPTIONS,
   TIME_WINDOWS,
@@ -87,6 +88,7 @@ export function BookingForm() {
         setServerError(data && !data.ok && data.error ? data.error : SEND_FAILED);
         return;
       }
+      trackBooking(values.service, data.ref);
       setReference(data.ref);
     } catch {
       setServerError(SEND_FAILED);

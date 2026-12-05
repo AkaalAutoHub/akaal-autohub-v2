@@ -4,8 +4,9 @@ import { business } from "./content/business";
 export const gtmId = "GTM-K4RRX32S";
 
 /** Default <title> and description; pages override with their own. */
-export const siteTitle = `${business.name} — Auto Repair & Detailing in ${business.address.city}`;
+export const siteTitle = `${business.name} | Auto Repair Shop in ${business.address.city}`;
 
+/** Names the shop first so Google can use it for a search on the shop's name. */
 export const siteDescription =
-  `One-stop auto shop in ${business.address.city}: engine work, transmission swaps, brakes, tires, lift kits and detailing. ` +
-  `Diagnostic fee waived if we fix it in the same visit.`;
+  `${business.name} is a one-stop auto repair shop in ${business.address.city}. Engine work, transmission swaps, ` +
+  `brakes, tires, suspension and wheel alignment, with written quotes.`;

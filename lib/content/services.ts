@@ -248,13 +248,13 @@ export const services: ReadonlyArray<Service> = [
   },
   {
     slug: "suspension",
-    name: "Suspension",
-    summary: "Suspension repairs for a smoother, safer ride.",
+    name: "Suspension & wheel alignment",
+    summary: "Suspension repairs and wheel alignments for a smoother, straighter ride.",
     intro:
-      "Saskatoon roads are hard on suspension. If your ride feels rough, bouncy or noisy, we'll find the worn parts and quote the repair before we start.",
-    items: ["Suspension repair", "Suspension work for cars and trucks"],
+      "Saskatoon roads are hard on suspension and alignment. If your ride feels rough or bouncy, or the vehicle pulls to one side, we'll find the cause and quote the repair before we start.",
+    items: ["Suspension repair", "Wheel alignment", "Suspension work for cars and trucks"],
     checklist: {
-      title: "Signs your suspension needs attention",
+      title: "Signs your suspension or alignment needs attention",
       items: [
         "Clunking over bumps",
         "A bouncy or rough ride",
@@ -267,13 +267,17 @@ export const services: ReadonlyArray<Service> = [
         q: "Is it safe to drive with worn suspension?",
         a: "Worn suspension affects steering and braking, so it's worth getting checked soon. Bring it in and we'll tell you what we find before anything is replaced.",
       },
+      {
+        q: "Do you do wheel alignments?",
+        a: "Yes. We align the wheels on their own or after suspension and steering work, which is when an alignment is usually needed.",
+      },
       QUOTE_FIRST,
     ],
     photo: "Lift 1 — suspension",
     seo: {
-      title: "Suspension Repair in Saskatoon | Akaal AutoHub",
+      title: "Suspension & Wheel Alignment in Saskatoon | Akaal AutoHub",
       description:
-        "Suspension repair for cars, SUVs and pickups in Saskatoon. We inspect first and quote before any work. Book online or call.",
+        "Suspension repair and wheel alignment for cars, SUVs and pickups in Saskatoon. We inspect first and quote before any work. Book online or call.",
     },
   },
   {

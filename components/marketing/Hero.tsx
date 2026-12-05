@@ -43,7 +43,8 @@ export function Hero() {
                 key={line}
                 className={cx("reveal", `reveal-${i + 2}`, styles.line, i === last && styles.accent)}
               >
-                {line}
+                {/* The space keeps the words apart in the page text Google reads; the lines are blocks. */}
+                {i < last ? `${line} ` : line}
               </span>
             ))}
           </h1>

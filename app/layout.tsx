@@ -4,6 +4,7 @@ import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Footer } from "@/components/marketing/Footer";
 import { Nav } from "@/components/marketing/Nav";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { phoneClickInit } from "@/lib/analytics";
 import { business } from "@/lib/content/business";
 import { gtmId, siteDescription, siteTitle } from "@/lib/site";
 
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
         <script dangerouslySetInnerHTML={{ __html: gtmInit }} />
+        <script dangerouslySetInnerHTML={{ __html: phoneClickInit }} />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <noscript>
           <style>{noScriptCss}</style>

@@ -30,7 +30,7 @@ export const whyUs: { title: string; lead: string; points: ReadonlyArray<WhyPoin
     {
       icon: "wrench",
       title: "One-stop shop",
-      body: "Engine work, transmission swaps, brakes, tires, suspension, lift kits and detailing, all in one place.",
+      body: "Engine work, transmission swaps, brakes, tires, suspension, wheel alignment, lift kits and detailing, all in one place.",
     },
     {
       icon: "quote",
@@ -98,7 +98,7 @@ export const homeFaqs: ReadonlyArray<Faq> = [
   },
   {
     q: "What can you work on?",
-    a: "We're a one-stop shop: diagnostics, engine work, transmission swaps, brakes, tires and wheels, oil changes, suspension, heating and A/C, cooling, starters and alternators, exhaust, lift kits and detailing.",
+    a: "We're a one-stop shop: diagnostics, engine work, transmission swaps, brakes, tires and wheels, oil changes, suspension, wheel alignment, heating and A/C, cooling, starters and alternators, exhaust, lift kits and detailing.",
   },
   {
     q: "Do I need an appointment?",
