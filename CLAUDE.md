@@ -156,3 +156,15 @@ npm run lint
 `lib/content/content.test.ts` encodes the content rules above (no banned claims,
 one price figure, no hard-coded phone, no hex outside globals.css, no emoji). If it
 fails, fix the content — don't loosen the test without the user's say-so.
+
+## Deploy (2026-12-05)
+
+- akaalautohub.ca is served by **Vercel** (the client's free Hobby account) from
+  `AkaalAutoHub/akaal-autohub-v2` `main` (remote `v2`): `git push v2 main` deploys.
+  The repo is public, like Maple's, because Hobby blocks deploys of other people's
+  commits on private repos. So never commit secrets; env vars live in Vercel.
+- `prairiesites/akaal-autohub` (remote `origin`) also builds to a workers.dev copy
+  through Cloudflare Workers Builds. Push to both.
+- `.github/workflows/ci.yml` runs lint, tests and build on every push. It doesn't
+  gate Vercel, so fix a red `main` promptly.
+- akaalautohub.com is still the old site; email (Google Workspace MX) is untouched.
