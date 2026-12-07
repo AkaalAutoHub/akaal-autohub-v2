@@ -171,8 +171,11 @@ fails, fix the content — don't loosen the test without the user's say-so.
 
 ## Google Ads tracking (2026-12-05)
 
-GTM (`gtmId` in `lib/site.ts`) loads the Google Ads tag. For conversions the site
-pushes two dataLayer events (`lib/analytics.ts`): `phone_click` on any `tel:` tap
-(one inline listener in the layout) and `booking_submitted` after `/api/book`
-succeeds, with `booking_service` and `booking_ref`. GTM's conversion tags trigger
-on those names: rename one only together with its GTM trigger. No personal data.
+GTM (`gtmId` in `lib/site.ts`) loads the Google tag for AW-17751753509. Since
+2026-12-07 (owner's decision) the **site code sends the Ads conversions itself**
+(`lib/analytics.ts`): `gtag('event','conversion')` with the "Website – Phone Click"
+label on any `tel:` tap (one inline listener in the layout), and with the
+"Website – Booking Request" label after `/api/book` succeeds, `booking_ref` as the
+transaction ID. **Do not add Google Ads conversion tags in GTM** — every
+conversion would count twice. The `phone_click` / `booking_submitted` dataLayer
+events are still pushed for other GTM use. No personal data.
