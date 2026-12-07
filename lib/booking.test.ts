@@ -117,9 +117,11 @@ describe("service", () => {
     expect(parse({ service: "oil-change" }).success).toBe(false);
   });
 
-  it("offers every service category plus not-sure", () => {
+  it("offers every bookable service category plus not-sure", () => {
     const values = SERVICE_OPTIONS.map((o) => o.value);
-    expect(values).toEqual([...services.map((s) => s.slug), "not-sure"]);
+    expect(values).toEqual([...services.filter((s) => s.bookable !== false).map((s) => s.slug), "not-sure"]);
+    // Maple's admin has no name for this slug yet; alignment is booked as suspension.
+    expect(isServiceOption("wheel-alignment")).toBe(false);
     expect(values.every(isServiceOption)).toBe(true);
     expect(isServiceOption("oil-change")).toBe(false);
     expect(isServiceOption(null)).toBe(false);

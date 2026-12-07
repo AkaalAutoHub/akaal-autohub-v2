@@ -15,6 +15,7 @@ export type ServiceSlug =
   | "tires-wheels"
   | "oil-fluids"
   | "suspension"
+  | "wheel-alignment"
   | "heating-ac"
   | "cooling"
   | "starters-alternators"
@@ -43,6 +44,12 @@ export type Service = {
   /** Stock photo for the page until the shop's own arrives (see photos.ts). */
   image?: Photo;
   seo: { title: string; description: string };
+  /**
+   * false keeps the service out of the booking form. Bookings go to Maple's
+   * admin, which names services from its own lib/brands.ts: add the slug there
+   * before making a new service bookable.
+   */
+  bookable?: false;
 };
 
 const QUOTE_FIRST: Faq = {
@@ -279,6 +286,51 @@ export const services: ReadonlyArray<Service> = [
       description:
         "Suspension repair and wheel alignment for cars, SUVs and pickups in Saskatoon. We inspect first and quote before any work. Book online or call.",
     },
+  },
+  {
+    slug: "wheel-alignment",
+    name: "Wheel alignment",
+    summary: "Wheel alignments for cars, SUVs and pickups, on their own or after suspension work.",
+    intro:
+      "Pulling to one side, a crooked steering wheel or tires wearing on one edge usually point to alignment. We check it, give you a written quote, and set it straight.",
+    items: [
+      "Wheel alignment",
+      "Alignment after suspension and steering work",
+      "Alignment checks for cars, SUVs and pickups",
+    ],
+    checklist: {
+      title: "Signs your alignment needs attention",
+      items: [
+        "The vehicle pulls or drifts on a straight road",
+        "The steering wheel sits off-center when you drive straight",
+        "Tires wearing on the inside or outside edge",
+        "You hit a hard pothole or curb",
+        "New suspension or steering parts were just installed",
+      ],
+    },
+    faqs: [
+      {
+        q: "How do I know if I need an alignment?",
+        a: "If the vehicle pulls, the steering wheel isn't straight, or your tires are wearing on one edge, bring it in. We'll check the alignment and tell you what it needs before any work starts.",
+      },
+      {
+        q: "Should I get an alignment with new tires?",
+        a: "It's worth checking. A vehicle that's out of alignment wears new tires unevenly, so ask for an alignment check when you book your tires.",
+      },
+      {
+        q: "Do I need an alignment after suspension work?",
+        a: "Usually, yes. Replacing suspension or steering parts changes the angles, so we align the wheels after that work.",
+      },
+      QUOTE_FIRST,
+    ],
+    photo: "Wheel alignment",
+    image: photos.tire,
+    seo: {
+      title: "Wheel Alignment in Saskatoon | Akaal AutoHub",
+      description:
+        "Wheel alignment in Saskatoon for cars, SUVs and pickups. We check it first and give you a written quote before any work. Book online or call.",
+    },
+    bookable: false,
   },
   {
     slug: "heating-ac",

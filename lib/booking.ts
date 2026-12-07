@@ -12,7 +12,7 @@ import { formatTime } from "./hours";
  */
 
 export const SERVICE_OPTIONS = [
-  ...services.map((s) => ({ value: s.slug, label: s.name })),
+  ...services.filter((s) => s.bookable !== false).map((s) => ({ value: s.slug, label: s.name })),
   { value: "not-sure", label: "Not sure" },
 ] as const;
 
